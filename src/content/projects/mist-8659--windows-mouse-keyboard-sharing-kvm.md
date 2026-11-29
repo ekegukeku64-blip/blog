@@ -5,13 +5,13 @@ name: "windows-mouse-keyboard-sharing-kvm"
 fullName: "mist-8659/windows-mouse-keyboard-sharing-kvm"
 description: "Free open-source KVM software to share one keyboard and mouse across multiple Windows, macOS and Linux computers."
 sourceUrl: "https://github.com/mist-8659/windows-mouse-keyboard-sharing-kvm"
-stars: 905
+stars: 1551
 forks: 0
 language: "C++"
 topics: ["c-plus-plus", "clipboard", "cross-platform", "desktop", "desktop-app", "input-sharing", "keyboard", "keyboard-sharing"]
 license: "MIT"
 defaultBranch: "main"
-snapshotDate: "2026-11-28"
+snapshotDate: "2026-11-29"
 pushedAt: "2026-11-27T15:28:38Z"
 ---
 

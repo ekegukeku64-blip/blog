@@ -5,13 +5,13 @@ name: "gitdesk-windows"
 fullName: "flint63-code/gitdesk-windows"
 description: "Free open-source Git GUI client for Windows with visual commit history, branch management, SSH, Git LFS and more."
 sourceUrl: "https://github.com/flint63-code/gitdesk-windows"
-stars: 906
+stars: 1425
 forks: 0
 language: "C#"
 topics: ["bitbucket", "cross-platform", "desktop", "developer-tools", "dotnet", "git", "git-client", "git-gui"]
 license: "MIT"
 defaultBranch: "main"
-snapshotDate: "2026-11-28"
+snapshotDate: "2026-11-29"
 pushedAt: "2026-11-27T15:15:14Z"
 ---
 

@@ -5,13 +5,13 @@ name: "windows-pdf-editor"
 fullName: "quartzdev666/windows-pdf-editor"
 description: "Free open-source Windows PDF editor to merge, split, rotate, crop, reorder and organize PDF pages with a visual interface."
 sourceUrl: "https://github.com/quartzdev666/windows-pdf-editor"
-stars: 882
+stars: 1773
 forks: 0
 language: "Python"
 topics: ["desktop-application", "document-editor", "document-management", "gtk", "gtk3", "linux", "open-source", "pdf"]
 license: "MIT"
 defaultBranch: "main"
-snapshotDate: "2026-11-28"
+snapshotDate: "2026-11-29"
 pushedAt: "2026-11-27T15:09:33Z"
 ---
 

@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-11-26T07:52:05Z",
+  "checkedAt": "2026-11-29T06:54:15Z",
   "note": "仓库已从 GitHub 删除或转为私有；链接会 404，页面上不再做成可点击的按钮。",
   "projects": [
     {
@@ -797,10 +797,6 @@
     {
       "fullName": "thamer4a-afk/VelocityRobloxExecutor",
       "seenIn": "src/content/posts/daily-2026-06-16.md"
-    },
-    {
-      "fullName": "todd866/codex-adversary",
-      "seenIn": "src/content/posts/daily-2026-06-25.md"
     },
     {
       "fullName": "tonyd2wild/DeepSeek-V4\\.1-Flash-vLLM-DGX-Spark",

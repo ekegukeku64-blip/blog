@@ -5,13 +5,13 @@ name: "windows-clipboard-sync-manager"
 fullName: "Codelab781/windows-clipboard-sync-manager"
 description: "Free open-source clipboard manager for Windows with cross-device sync, clipboard history, and text, image & file sharing."
 sourceUrl: "https://github.com/Codelab781/windows-clipboard-sync-manager"
-stars: 876
+stars: 1725
 forks: 0
 language: "C#"
 topics: ["avalonia", "clipboard", "clipboard-history", "clipboard-manager", "clipboard-sharing", "clipboard-sync", "cross-platform", "csharp"]
 license: "MIT"
 defaultBranch: "main"
-snapshotDate: "2026-11-28"
+snapshotDate: "2026-11-29"
 pushedAt: "2026-11-27T15:31:55Z"
 ---
 

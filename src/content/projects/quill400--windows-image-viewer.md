@@ -5,13 +5,13 @@ name: "windows-image-viewer"
 fullName: "Quill400/windows-image-viewer"
 description: "Fast, free Windows image viewer with photo browsing, editing, folder management, and optional video playback."
 sourceUrl: "https://github.com/Quill400/windows-image-viewer"
-stars: 882
+stars: 1620
 forks: 0
 language: "C++"
 topics: ["c-plus-plus", "cross-platform", "desktop-application", "image-browser", "image-editor", "image-processing", "image-viewer", "libmpv"]
 license: "MIT"
 defaultBranch: "main"
-snapshotDate: "2026-11-28"
+snapshotDate: "2026-11-29"
 pushedAt: "2026-11-27T15:37:50Z"
 ---
 

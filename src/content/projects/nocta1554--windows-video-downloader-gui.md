@@ -5,13 +5,13 @@ name: "windows-video-downloader-gui"
 fullName: "nocta1554/windows-video-downloader-gui"
 description: "Free open-source Windows video downloader GUI for YouTube and 1,000+ websites, powered by yt-dlp."
 sourceUrl: "https://github.com/nocta1554/windows-video-downloader-gui"
-stars: 902
-forks: 0
+stars: 1323
+forks: 1
 language: "C++"
 topics: ["audio", "c-plus-plus", "desktop-application", "downloader", "graphical-interface", "gui", "media-downloader", "nana"]
 license: "MIT"
 defaultBranch: "main"
-snapshotDate: "2026-11-28"
+snapshotDate: "2026-11-29"
 pushedAt: "2026-11-27T15:41:56Z"
 ---
 
