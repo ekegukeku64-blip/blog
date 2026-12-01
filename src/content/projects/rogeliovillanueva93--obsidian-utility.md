@@ -3,15 +3,15 @@ title: "RogelioVillanueva93/obsidian-utility"
 owner: "RogelioVillanueva93"
 name: "obsidian-utility"
 fullName: "RogelioVillanueva93/obsidian-utility"
-description: "Obsidian — Standalone Windows 10/11 (x64) portable workspace, configuration profile, and setup package (v3.0.9)."
+description: "Obsidian Utility, Obsidian Utility Windows, Obsidian Utility, Obsidian"
 sourceUrl: "https://github.com/RogelioVillanueva93/obsidian-utility"
-stars: 452
-forks: 1
+stars: 356
+forks: 11
 language: "Python"
 topics: ["obsidian", "obsidian-2026", "obsidian-download", "obsidian-portable", "obsidian-pro", "obsidian-setup", "obsidian-utility", "obsidian-windows"]
 license: "MIT"
 defaultBranch: "main"
-snapshotDate: "2026-11-30"
+snapshotDate: "2026-12-01"
 pushedAt: "2026-11-30T03:07:23Z"
 ---
 

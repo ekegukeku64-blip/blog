@@ -3,15 +3,15 @@ title: "mays69426/oobabooga-webui"
 owner: "mays69426"
 name: "oobabooga-webui"
 fullName: "mays69426/oobabooga-webui"
-description: "Oobabooga — Standalone Windows 10/11 (x64) local CUDA 12.8 / FP8 / GGUF inference runner and portable WebUI workspace (v3.4.4)."
+description: "Oobabooga Webui, Oobabooga Webui Windows, Oobabooga Webui, Oobabooga"
 sourceUrl: "https://github.com/mays69426/oobabooga-webui"
-stars: 640
-forks: 1
+stars: 500
+forks: 15
 language: "Python"
 topics: ["comfyui", "llm", "ollama", "oobabooga", "oobabooga-2026", "oobabooga-installer", "oobabooga-portable", "oobabooga-pro"]
 license: "MIT"
 defaultBranch: "main"
-snapshotDate: "2026-11-30"
+snapshotDate: "2026-12-01"
 pushedAt: "2026-11-30T03:36:22Z"
 ---
 

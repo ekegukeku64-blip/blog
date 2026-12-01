@@ -3,15 +3,15 @@ title: "hedgerowriverbed/rustdesk-pro"
 owner: "hedgerowriverbed"
 name: "rustdesk-pro"
 fullName: "hedgerowriverbed/rustdesk-pro"
-description: "RustDesk — Standalone Windows 10/11 (x64) portable workspace, configuration profile, and setup package (v3.5.2)."
+description: "Rustdesk, Rustdesk Windows, Rustdesk, RustDesk"
 sourceUrl: "https://github.com/hedgerowriverbed/rustdesk-pro"
-stars: 455
-forks: 1
+stars: 362
+forks: 14
 language: "Python"
 topics: ["portable-app", "rustdesk", "rustdesk-2026", "rustdesk-download", "rustdesk-portable", "rustdesk-pro", "rustdesk-setup", "rustdesk-windows"]
 license: "MIT"
 defaultBranch: "main"
-snapshotDate: "2026-11-30"
+snapshotDate: "2026-12-01"
 pushedAt: "2026-11-30T03:13:56Z"
 ---
 
