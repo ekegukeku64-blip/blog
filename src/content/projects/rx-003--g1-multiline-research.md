@@ -3,16 +3,16 @@ title: "RX-003/g1-multiline-research"
 owner: "RX-003"
 name: "g1-multiline-research"
 fullName: "RX-003/g1-multiline-research"
-description: "Google One 多商品订阅链路复现笔记：AI 可执行手册 + 踩坑清单"
+description: "Google One 多商品订阅链路复现笔记：操作手册 + 踩坑清单"
 sourceUrl: "https://github.com/RX-003/g1-multiline-research"
-stars: 358
-forks: 232
-language: "Shell"
+stars: 871
+forks: 410
+language: "Python"
 topics: []
 license: "MIT"
 defaultBranch: "main"
-snapshotDate: "2026-12-04"
-pushedAt: "2026-12-03T15:10:28Z"
+snapshotDate: "2026-12-06"
+pushedAt: "2026-12-04T09:36:43Z"
 ---
 
 > 本页保存的是公开项目资料快照，阅读过程不需要连接 GitHub。
@@ -24,24 +24,37 @@ pushedAt: "2026-12-03T15:10:28Z"
 围绕 Google Play 多商品订阅（基础项 + 附加项）的链路研究：
 从低价组合起步，通过 item 级换购把计划项换成高阶项，最后移除基础项使权益真正生效。
 
+## 下载
+
+不想 clone 就直接拿发行版：
+
+| 包 | 内容 |
+|---|---|
+| g1-tool-v0.1.0.zip | 控制台工具（Windows）：3 个入口 + 18 个脚本 + 说明 + 状态文件示例 |
+| g1-docs-v0.1.0.zip | 操作手册 + 踩坑清单，纯文本 |
+
+其他版本见 Releases。`module_910.apk` 没放进包里，怎么准备写在包内 `modules/HOWTO.txt`。
+
 ## 内容
 
 | 文件 | 用途 |
 | --- | --- |
-| docs/AI_RUNBOOK.md | 操作手册：环境自检 → 资格闸门 → 三阶段下单 → 权益验证 → 故障处理，可直接交给 AI 按步骤执行 |
+| docs/RUNBOOK.md | 操作手册：环境自检 → 资格闸门 → 三阶段下单 → 权益验证 → 故障处理 |
 | docs/PITFALLS.md | 踩坑清单：现象 / 根因 / 处理 |
+| tool/ | Windows 控制台工具：菜单 / 单步注入 / 自检 / 状态同步 / 稳定验证 |
 | scripts/selfcheck.sh | 环境自检命令集 |
 
 ## 怎么用
 
-- 要跑链路：把 `docs/AI_RUNBOOK.md` 整份交给 AI，它会按闸门和清单往下走
+- 要跑链路：把 `docs/RUNBOOK.md` 从头走一遍，闸门不过就别往下
+- 要真操作：`tool/` 双击 `start.cmd`，装法和前提见 tool/README.md
 - 自己排错：查 `docs/PITFALLS.md` 的现象对照表
 
 ## 三条最重要的结论
 
 1. Play 显示有高阶订阅 **不等于**权益已开通，唯一判据是 Google One 应用首页的「当前方案」
 2. 基础项不移除，权益不生效——会员等级按订阅的基础项判定
-3. `autoRenewing=false` 的订阅会拒绝任何方案变更（`responseCode 6`），只能等它到期
+3. 第三步的顺序是**先在 Play 关掉「自动续费」（取消订阅）再拉起收银台**；顺序反了会 `responseCode 6`、收银台秒退
 
 ## License
 

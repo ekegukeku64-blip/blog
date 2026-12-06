@@ -5,13 +5,13 @@ name: "blender-ai-mcp-addon"
 fullName: "okimesem1983/blender-ai-mcp-addon"
 description: "AI assistant and MCP server for Blender: visual chat, scene tools, multi-agent workflows. Works with ChatGPT/GPT, Claude, Gemini, Ollama, OpenCode. Blender AI addon, copilot for 3D, bpy Python scripting, MCP integration."
 sourceUrl: "https://github.com/okimesem1983/blender-ai-mcp-addon"
-stars: 462
-forks: 2
+stars: 1206
+forks: 3
 language: "未知"
 topics: ["ai-agents", "ai-assistant", "blender", "blender-addon", "blender-ai", "blender-automation", "blender-mcp", "blender-plugin"]
 license: "MIT"
 defaultBranch: "main"
-snapshotDate: "2026-12-05"
+snapshotDate: "2026-12-06"
 pushedAt: "2026-12-04T15:19:32Z"
 ---
 

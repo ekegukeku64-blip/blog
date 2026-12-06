@@ -5,13 +5,13 @@ name: "freellmapi-hub"
 fullName: "ForceCarpenterHearth/freellmapi-hub"
 description: "Community fork of FreeLLMAPI — 10 billion tokens per month across 87 free LLM providers behind one OpenAI-compatible /v1 endpoint, packaged as a portable Windows server and installer."
 sourceUrl: "https://github.com/ForceCarpenterHearth/freellmapi-hub"
-stars: 212
+stars: 213
 forks: 155
 language: "未知"
 topics: ["ai-gateway", "api-gateway", "fork", "free-llm", "llm", "llm-proxy", "openai-api", "openai-compatible"]
 license: "未标注"
 defaultBranch: "main"
-snapshotDate: "2026-12-05"
+snapshotDate: "2026-12-06"
 pushedAt: "2026-12-04T00:57:03Z"
 ---
 

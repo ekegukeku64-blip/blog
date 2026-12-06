@@ -5,14 +5,14 @@ name: "dictator-win"
 fullName: "sarvarbekabdupattoyev/dictator-win"
 description: "Dictator for Windows: an AI agent for your PC that types what you say. Dictation in any app, any model, Telegram under your rules."
 sourceUrl: "https://github.com/sarvarbekabdupattoyev/dictator-win"
-stars: 753
+stars: 759
 forks: 5
 language: "Python"
 topics: ["ai-agent", "dictation", "telegram", "whisper", "windows"]
 license: "Apache-2.0"
 homepage: "https://diktator.uz"
 defaultBranch: "main"
-snapshotDate: "2026-12-05"
+snapshotDate: "2026-12-06"
 pushedAt: "2026-12-04T12:32:42Z"
 ---
 

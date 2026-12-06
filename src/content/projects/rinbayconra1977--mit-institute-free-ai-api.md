@@ -5,13 +5,13 @@ name: "mit-institute-free-ai-api"
 fullName: "rinbayconra1977/mit-institute-free-ai-api"
 description: "Massachusetts Institute of Technology - Institute of AI. Free AI API: all top models (Claude, GPT, GLM) via one OpenAI-compatible endpoint. Free forever."
 sourceUrl: "https://github.com/rinbayconra1977/mit-institute-free-ai-api"
-stars: 469
-forks: 10
+stars: 1223
+forks: 26
 language: "未知"
 topics: ["ai-api", "ai-models", "api-gateway", "artificial-intelligence", "chatbot", "claude", "developer-tools", "free-ai"]
 license: "MIT"
 defaultBranch: "main"
-snapshotDate: "2026-12-05"
+snapshotDate: "2026-12-06"
 pushedAt: "2026-12-04T15:15:39Z"
 ---
 
