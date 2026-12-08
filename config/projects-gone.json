@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-02T21:09:12Z",
+  "checkedAt": "2026-12-08T10:38:47Z",
   "note": "仓库已从 GitHub 删除或转为私有；链接会 404，页面上不再做成可点击的按钮。",
   "projects": [
     {
@@ -181,6 +181,10 @@
     {
       "fullName": "LoAy-Ashraf-744/The_Sims_4_Cheat_Engine",
       "seenIn": "src/content/posts/daily-2026-07-01.md"
+    },
+    {
+      "fullName": "ManeShopkeeper/Forza-Horizon-6-Trainer",
+      "seenIn": "src/content/posts/daily-2026-06-17.md"
     },
     {
       "fullName": "Matchameleon/moneyclaw",
@@ -833,6 +837,10 @@
     {
       "fullName": "val-tools/\\.github",
       "seenIn": "src/content/posts/daily-2026-10-21.md"
+    },
+    {
+      "fullName": "veristack-ai/\\.github",
+      "seenIn": "src/content/posts/daily-2026-12-08.md"
     },
     {
       "fullName": "veritymod/Verity-JE-Mod-Minecraft",
