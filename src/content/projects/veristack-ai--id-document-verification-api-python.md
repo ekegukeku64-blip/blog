@@ -3,28 +3,28 @@ title: "veristack-ai/id-document-verification-api-python"
 owner: "veristack-ai"
 name: "id-document-verification-api-python"
 fullName: "veristack-ai/id-document-verification-api-python"
-description: "ID document verification API examples for Python: OCR, MRZ and barcode reading, document liveness and CSV batch export."
+description: "ID document verification API examples for Python: OCR, MRZ and barcode reading, document liveness, ID + selfie verification and CSV batch export."
 sourceUrl: "https://github.com/veristack-ai/id-document-verification-api-python"
-stars: 241
+stars: 240
 forks: 108
-language: "JavaScript"
-topics: ["api-client", "document-liveness", "document-verification", "drivers-license", "id-verification", "kyc", "mrz", "ocr"]
+language: "Python"
+topics: ["api-client", "document-liveness", "document-verification", "drivers-license", "id-verification", "identity-verification", "kyc", "mrz"]
 license: "MIT"
 homepage: "https://veristack.id/apis/id-document-recognition"
 defaultBranch: "main"
-snapshotDate: "2026-12-08"
-pushedAt: "2026-12-08T00:44:23Z"
+snapshotDate: "2026-12-09"
+pushedAt: "2026-12-08T23:42:50Z"
 ---
 
 > 本页保存的是公开项目资料快照，阅读过程不需要连接 GitHub。
 
-# ID document verification API examples for Python: OCR, MRZ, barcode and document liveness
+# ID document verification API examples for Python: OCR, MRZ, barcode, document liveness and ID + selfie verification
 
 *图片：License: MIT*
 *图片：Python 3.9+*
 [*图片：API docs*](https://veristack.id/docs?utm_source=github&utm_medium=readme&utm_campaign=id-document-verification-api-python&utm_content=badge#document)
 
-Runnable Python examples and a browser demo for the [Veristack ID document recognition API](https://veristack.id/apis/id-document-recognition?utm_source=github&utm_medium=readme&utm_campaign=id-document-verification-api-python&utm_content=intro). Classify passports, ID cards and driver's licenses, extract their data with OCR, MRZ and barcode parsing, crop the portrait, batch-export documents to CSV, and check document authenticity (screen recaptures, photocopies, portrait swaps) with document liveness. Python 3.9+, only `requests`.
+Runnable Python examples and a browser demo for the [Veristack ID document recognition API](https://veristack.id/apis/id-document-recognition?utm_source=github&utm_medium=readme&utm_campaign=id-document-verification-api-python&utm_content=intro). Recognise passports, ID cards and driver's licenses and read their data from the printed zone, the MRZ and barcodes, check that a document is a genuine original (printed copies, screen replays, swapped portraits) with document liveness, and verify a person in one call: read the ID, check the selfie is live and match it to the photo on the ID. Python 3.9+, only `requests`.
 
 **[Get an API key](https://veristack.id/get-api-key?utm_source=github&utm_medium=readme&utm_campaign=id-document-verification-api-python&utm_content=quicklinks)** |
 **[API reference](https://veristack.id/docs?utm_source=github&utm_medium=readme&utm_campaign=id-document-verification-api-python&utm_content=quicklinks#document)** |
@@ -33,11 +33,9 @@ Runnable Python examples and a browser demo for the [Veristack ID document recog
 
 | Endpoint | What it does | Client method |
 |---|---|---|
-| `POST /document/read` | Classifies the ID, reads its fields, checks expiry and MRZ consistency, crops the portrait | `read_document(front, back=None)` |
-| `POST /document/liveness` | Checks for screen recaptures, photocopies and portrait swaps | `document_liveness(front, back=None)` |
-
-Both endpoints take `multipart/form-data` with the front image in `images`. A second `images`
-file is the back side.
+| `POST /documents/read` | Recognises the ID and reads its printed, MRZ and barcode fields (`front`, optional `back`) | `read_document(front, back=None)`, `read_document_base64()` |
+| `POST /documents/liveness` | Scores one document photo for printed copies, screen replays and portrait swaps (`image`) | `document_liveness(image)` |
+| `POST /verify` | Reads the ID, checks the selfie is live and matches it to the ID photo, optionally with document liveness | `verify_identity(front, selfie)` |
 
 ## Setup
 
@@ -54,13 +52,16 @@ With no arguments, each script uses the specimen documents in `samples/`.
 ```bash
 python examples/read.py                              # NV license front + back
 python examples/read.py id_front.jpg id_back.jpg     # add --json for the raw response
-python examples/liveness.py passport.jpg
-python examples/verify.py id_front.jpg id_back.jpg   # read + liveness in parallel -> APPROVE / REVIEW / REJECT
+python examples/liveness.py id_front.jpg id_back.jpg # one check per image
+python examples/verify.py id_front.jpg selfie.jpg    # one call: document, selfie liveness, face match
+python examples/verify.py id_front.jpg selfie.jpg id_back.jpg --document-liveness
 python examples/batch.py ./my-scans                  # every image in a folder -> out/documents.csv
 ```
 
-`read.py` saves every image crop (portrait, signature, page crops) to `out//`. You can
-pass the portrait to the face demo's `compare.py` to match it against a selfie.
+`read.py` prints the document type, the holder fields with an expiry flag, and every field
+grouped by where it was read: the printed zone, the MRZ and the barcode. With no arguments,
+`verify.py` uses a sample document and a sample selfie of someone else, so its face match fails.
+Use your own ID and selfie to see a pass.
 
 ## Browser demo
 
@@ -68,38 +69,44 @@ pass the portrait to the face demo's `compare.py` to match it against a selfie.
 python web/server.py      # http://localhost:3042
 ```
 
-It has three tabs. **Read document** shows the fields, checks, MRZ, barcode, detected zones
-and crops. **Document liveness** shows each page's security groups and checks. **Full check**
-runs both endpoints and gives one decision. `web/server.py` forwards only the two document
-endpoints and adds `X-API-Key` on the server. The page (`web/public/`) is HTML and JavaScript.
-It uses `web/lib/parse.js`, the JavaScript twin of `veristack/parse.py`.
+It has three tabs. **Read document** shows the document type, expiry and specimen badges, the
+holder fields and the printed, MRZ and barcode fields. **Document liveness** shows the decision
+and each score. **Verify identity** sends an ID and a selfie to `/verify` and shows each check.
+`web/server.py` forwards only these three endpoints and adds `X-API-Key` on the server. The page
+(`web/public/`) is HTML and JavaScript. It uses `web/lib/parse.js`, the JavaScript twin of
+`veristack/parse.py`.
 
 ## Using the client
 
 ```python
-from concurrent.futures import ThreadPoolExecutor
-from veristack import Veristack, parse_read, parse_liveness, decide
+from veristack import Veristack, VeristackError, split_fields, summarize
 
 vs = Veristack(api_key="...")
-with ThreadPoolExecutor(2) as pool:
-    r = pool.submit(vs.read_document, "front.jpg", "back.jpg")
-    l = pool.submit(vs.document_liveness, "front.jpg", "back.jpg")
-    read, live = parse_read(r.result()), parse_liveness(l.result())
 
-read["fields"]["documentNumber"]   # "I1234568"
-read["portrait"]                   # base64 JPEG of the face photo
-decide(read, live)                 # {"decision": "REVIEW", "reasons": ["document expired"]}
+doc = vs.read_document("front.jpg", "back.jpg")      # paths, bytes or file objects
+s = summarize(doc)                 # {"document", "name", "number", "expiry", "expired", "masked", ...}
+mrz = split_fields(doc["fields"]).get("MRZ", {})
+
+live = vs.document_liveness("front.jpg")
+live["decision"]                   # "genuine" or "suspected_attack"
+
+try:
+    res = vs.verify_identity("front.jpg", "selfie.jpg", check_document_liveness=True)
+    res["decision"]                # "pass", "review" or "fail"
+except VeristackError as e:
+    print(e.status, e.code, e.request_id)
 ```
 
 ## Reading the responses
 
-- In `/document/read`, check status numbers mean `1` passed, `0` failed and `2` not checked. `errorCode` is `0` when the request was processed.
-- `ocr` fields depend on the document type. Documents with an MRZ or a barcode also return `mrz` and `barcode` blocks. A document that isn't recognised has no `documentName`.
-- In `/document/liveness`, `security.overall` is `success` or `fail`. Any other value means no supported document was recognised.
-- The `decide()` rules are demo logic, not Veristack policy. Adapt them to your own risk rules.
-- Errors: `401` means a bad key, `402` means the balance is too low, `502` means the engine is unreachable.
+- `/documents/read`: `status` is `ok` or `not_recognized`. `fields` holds every text field found, under the engine's own names, which vary by document. Names with an `MRZ.` or `Barcode.` prefix come from those zones. The top-level values (`full_name`, `date_of_expiry`, `is_expired`, ...) can be `None`, so `summarize()` falls back to `fields`.
+- Identifying values are masked (`pii_redacted: true`, for example `D*******9`). Document name, issuing state, and issue and expiry dates are not masked. Portrait crops are not returned: to match a selfie, send the document photo itself to face compare, or use `/verify`.
+- `/documents/liveness`: `decision` is `genuine` or `suspected_attack`. For each score, higher means that attack is less likely. `flagged` lists the scores below the threshold (default 0.5), and a `None` score was not checked.
+- `/verify`: `decision` is `fail` if any check failed, `review` if a check could not run, otherwise `pass`. Each check's `passed` is `True`, `False` or `None`. It is priced as the sum of the checks it runs.
+- Errors look like `{"error": {"code", "message"}, "request_id"}` and raise `VeristackError`. `401` means a bad key, `402` a balance that is too low, `413` an image over 10 MB or 40 megapixels, `422` an unreadable image, and `503` an engine that can't serve the request right now. Failed requests are not charged.
 
-The sample images are specimen documents with sample data.
+The `doc-*.jpg` images are specimen documents with sample data. `selfie-sample.jpg` comes from
+Wikimedia Commons under CC BY-SA. See `samples/ATTRIBUTION.txt`.
 
 ## Learn more
 

@@ -5,15 +5,15 @@ name: "synthetic-test-documents-api-javascript"
 fullName: "veristack-ai/synthetic-test-documents-api-javascript"
 description: "Synthetic test document API examples for Node.js: generate fictional, watermarked test IDs for KYC QA."
 sourceUrl: "https://github.com/veristack-ai/synthetic-test-documents-api-javascript"
-stars: 241
+stars: 240
 forks: 108
 language: "JavaScript"
 topics: ["api-client", "id-card-generator", "identity-verification", "javascript", "kyc-testing", "nodejs", "passport-generator", "qa-automation"]
 license: "MIT"
 homepage: "https://veristack.id/apis/synthetic-document-generation"
 defaultBranch: "main"
-snapshotDate: "2026-12-08"
-pushedAt: "2026-12-08T00:44:35Z"
+snapshotDate: "2026-12-09"
+pushedAt: "2026-12-08T23:42:53Z"
 ---
 
 > 本页保存的是公开项目资料快照，阅读过程不需要连接 GitHub。

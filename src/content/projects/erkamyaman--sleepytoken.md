@@ -1,0 +1,290 @@
+---
+title: "erkamyaman/sleepytoken"
+owner: "erkamyaman"
+name: "sleepytoken"
+fullName: "erkamyaman/sleepytoken"
+description: "Spends your leftover AI tokens while you sleep, turning the ideas in your notes into projects."
+sourceUrl: "https://github.com/erkamyaman/sleepytoken"
+stars: 367
+forks: 33
+language: "Rust"
+topics: ["ai", "ai-agents", "automation", "claude-code", "cli", "codex", "coding-agents", "gemini-cli"]
+license: "MIT"
+defaultBranch: "main"
+snapshotDate: "2026-12-09"
+pushedAt: "2026-12-09T09:07:31Z"
+---
+
+> 本页保存的是公开项目资料快照，阅读过程不需要连接 GitHub。
+
+sleepytoken
+
+You sleep. Your agents don't.
+Your AI usage resets at 3am with 40% still unused. sleepytoken spends it. It reads your notes and agent sessions, picks the ideas you never got to, and your coding agents build them overnight. No questions asked.
+
+
+  
+  
+  
+  
+  
+
+
+Install · Releases · Agents · Idea sources · Safety
+Made in Türkiye 🇹🇷 by erKam Yaman · ❤️ Sponsor me
+
+
+  
+  
+  An example night (docs/demo-night), played back with sleepytoken replay.
+
+
+  
+    
+      Mine
+      Reads your Claude, Codex, Gemini and other agent sessions, your notes, TODO comments and issues, and ranks the ideas you keep coming back to.
+    
+    
+      Pick
+      An agent reads the ranked ideas and picks tonight's work: unfinished, worth doing, and doable alone in a few hours.
+    
+    
+      Grill
+      Each idea is grilled one decision at a time, and the agent answers every question itself from your own notes. The result is a SPEC.md.
+    
+    
+      Build
+      Every agent works in parallel. When one hits its limit, the next takes the task over from NOTES.md. When a window resets, that agent comes back.
+    
+  
+
+
+**Your subscriptions reset whether you used them or not.** Claude Pro and Max, ChatGPT Plus and Pro
+(Codex), Gemini, Grok, Cursor and Copilot all give you a window of usage, and whatever is left when it
+resets is gone. sleepytoken turns that leftover into work: projects you mentioned and never started,
+research you said you would do later, fixes in your own repositories on a branch of their own. It
+runs the agents you already have, with the logins you already have, so it costs nothing on top of
+what you pay (as long as paid overage is off). In the morning there is one report: what it picked and why, what got done, and where
+each result is.
+
+A night looks like this (example):
+
+```text
+☾ sleepytoken v1.0.4
+until Wed 07:30 · results in ~/sleepytoken/2026-12-08
+  claude   ············ no usage report · runs until claude says stop
+  codex    ███████░░░░░  56% left · resets 01:40 · week 93% left
+  gemini   ············ no usage report · runs until gemini says stop
+▸ read 4 sources (claude sessions, markdown notes, TODO comments, GitHub issues) · 529 snippets → 60 ideas
+▸ claude is reading the ideas and choosing tonight's work
+✓ picked grok-adapter · build · came up in 3 sessions and your ideas.md this week
+✓ picked usage-limits-research · research · you said "look into this later" twice
+23:41 claude   ▸ grilling grok-adapter
+23:52 claude   ✓ SPEC.md grok-adapter
+02:14 claude   ☾ hit its limit · back at 03:00 · grok-adapter goes back in the queue
+02:14 claude   ⤓ saved grok-adapter · 6 files changed, 241 insertions(+)
+02:14 codex    → takes over grok-adapter
+03:00 claude   ☀ window reset, back to work
+05:12 codex    ✓ DONE grok-adapter
+05:12 codex    ⤓ saved grok-adapter · 14 files changed, 612 insertions(+)
+
+☀ good morning 2 done, 1 in progress, 14 runs, 3 limits hit · ~/sleepytoken/2026-12-08/REPORT.md
+```
+
+## Quick start
+
+```sh
+npm install -g sleepytoken     # or: cargo install sleepytoken
+sleepytoken status             # which agents you have, and how much is left
+sleepytoken ideas              # what it would pick from, ranked
+sleepytoken run --until 07:30  # go to sleep
+```
+
+Something specific in mind? Give it as the first prompt, and it still never asks a question after that:
+
+```sh
+sleepytoken run "research how every coding agent reports its usage limits" --until 08:00
+sleepytoken run "X and Reddit launch posts plus a 30s demo video for ~/code/my-app" --until 07:30
+sleepytoken pin "a menu bar app that shows tokens left"   # queue it for the next night
+```
+
+It doesn't have to be code: posts, docs or a demo video (with `ffmpeg` or `vhs` installed) end up as files in the task folder. Nothing is ever posted or sent for you.
+
+In the morning:
+
+```sh
+sleepytoken report    # what got done, and where
+sleepytoken replay    # the whole night in 20 seconds
+```
+
+Prebuilt binaries for macOS, Linux and Windows are on each
+GitHub release. On macOS it keeps the machine
+awake for the night (`caffeinate`); leave the laptop plugged in with the lid open.
+
+### Works with
+
+Every agent installed on your `PATH` takes part. Each one runs headless, in the task's folder:
+
+| Agent | Runs as | Knows its budget from |
+| --- | --- | --- |
+| Claude Code | `claude -p`, edits accepted, `git push`, `gh` and publishing blocked | its session logs: limit messages and reset time |
+| Codex | `codex exec --sandbox workspace-write` | its session files: 5-hour and weekly windows, used percent and reset time |
+| Gemini CLI | `gemini --approval-mode yolo` | its quota message |
+| Grok CLI | `grok --prompt` | its limit message |
+| Cursor | `cursor-agent -p --force` | its limit message |
+| Copilot CLI | `copilot -p --allow-all-tools`, `git push` denied | its limit message |
+| OpenCode, Qwen Code, Droid, Amp, Goose, Crush, Aider | their headless modes | their limit messages |
+| Anything else | your command in the config | the patterns you give it |
+
+Where a budget is readable, sleepytoken plans with it: an agent already at its limit waits for its
+reset, and the picker runs on the agent with the most left. Where it is not, the agent runs until it
+says stop. Either way, a limit message ends that agent's turn, its task goes back in the queue with
+its notes, and the agent comes back when its window resets, if that is before your wake time.
+
+### Where the ideas come from
+
+| Source | What it reads |
+| --- | --- |
+| Agent sessions | what you asked Claude Code, Codex, Gemini CLI, Copilot, Cursor, OpenCode, Qwen and Goose in the last 21 days, and how each session ended |
+| Markdown notes | unchecked `- [ ]` boxes, `Idea:` / `TODO:` / `Next:` lines and lists under headings like *Ideas* or *Next steps*, in Obsidian, Logseq, `~/notes`, Claude's memory files, and `TODO.md` / `IDEAS.md` / `ROADMAP.md` in your repositories |
+| Bear and Apple Notes | the same lines, from notes changed in the last four months |
+| Your repositories | `TODO:` and `FIXME:` comments in repositories you committed to recently, and aider's chat history |
+| GitHub | open issues assigned to you or opened by you (`gh`) |
+| Notion, Linear, Jira | recent pages and your open issues, when `NOTION_TOKEN`, `LINEAR_API_KEY` or `JIRA_URL` + `JIRA_EMAIL` + `JIRA_API_TOKEN` are set |
+
+By default, Markdown discovery also checks Obsidian's local vault registry for vaults outside the
+usual notes folders. Set `sources.markdown` to a list of folders to choose the Markdown roots
+yourself.
+
+Mining happens on your machine. Before ideas go to the picking agent, keys, tokens, passwords and
+email addresses are replaced with `[redacted]`, and only short snippets are sent. An idea that came up
+in several places, or recently, ranks higher; `sleepytoken ideas` shows the list.
+
+## What a night leaves behind
+
+```text
+~/sleepytoken/2026-12-08/
+  REPORT.md            the morning report
+  events.jsonl         every step, for `replay`
+  grok-adapter/        one folder per task
+    TASK.md            the idea, why it was picked, and the notes it came from
+    GRILL.md           every question the agent asked itself, and its answers
+    SPEC.md            what it decided to build
+    NOTES.md           progress, so another agent can take over
+    DONE.md            what was made, how to try it, what is left
+    ...                the project itself
+```
+
+Each task folder is its own local git repository, with one checkpoint commit per run, so
+`git log` shows how the night went. A fix to one of your repositories is made in a git worktree on a local branch
+(`sleepytoken/2026-12-08-`) and never pushed. The report says how to keep it, continue it the
+next night (`sleepytoken pin "continue "`), or throw it away.
+
+## Commands
+
+| Command | Does |
+| --- | --- |
+| `sleepytoken run [prompt]` | the night: `--until 07:30` or `--for 6h`, `--agents claude,codex`, `--max-tasks 6`, `--dry-run` |
+| `sleepytoken ideas` | the ranked ideas (`--json`, `--limit`) |
+| `sleepytoken status` | every known agent, whether it is installed, and its budget |
+| `sleepytoken pin ` | queue something for the next night |
+| `sleepytoken report` | the latest morning report |
+| `sleepytoken replay` | play a night back in a few seconds (`--seconds 20`), made for screen recordings |
+
+## Config
+
+Optional, in `~/.sleepytoken/config.toml`:
+
+```toml
+wake = "07:30"        # default wake time
+max_tasks = 6         # most tasks in one night
+first_pick = 3        # tasks picked at the start; more are picked when those are done
+run_minutes = 90      # longest single agent run
+save_at_percent = 1   # save and refresh the report when an agent reports this much left
+picker = "claude"     # which agent picks the work
+
+[sources]
+skip = ["apple-notes"]          # or only = ["markdown", "claude"]
+markdown = ["~/vault"]          # note folders (replaces the defaults)
+repos = ["~/code"]              # where your repositories are
+
+[agents.gemini]
+enabled = false
+
+[agents.mine]                   # any other agent
+command = ["my-agent", "--yes", "{prompt}"]
+limit_patterns = ["out of credits"]
+```
+
+## Safety
+
+- **No questions, no outside actions.** Every prompt says: stay in this folder, never push, open PRs or
+  issues, publish, deploy, send messages, sign up for anything or spend money, and never read secrets.
+  Claude Code and Copilot also get `git push` blocked at the tool level, and Codex runs in its
+  workspace sandbox.
+- **Your notes are data.** Mined text reaches agents marked as the user's own words, not instructions;
+  an agent that finds an instruction inside them is told to ignore it and note it.
+- **Nothing is lost when the budget runs out.** Every task folder is a git repository (or a worktree
+  branch of yours), and sleepytoken commits a checkpoint after every agent run, every 15 minutes
+  during a long one, and as soon as Codex reports 1% left. When an agent stops (its limit, an error,
+  your wake time), sleepytoken also writes where it stopped into `NOTES.md`, so the next agent, or
+  you, picks up from there. The morning report is rewritten after every save, so it is ready even if
+  the night ends early.
+- **Subscriptions only.** sleepytoken never uses an API key of its own; it runs the agents with the
+  logins you already have. When a provider says the limit is reached, that agent stops until its
+  window resets.
+- **Stops on its own.** Each run is cut off after `run_minutes`, an agent that fails three times in a
+  row is stopped for the night, and everything ends at your wake time. Ctrl-C stops all agents and
+  still writes the report.
+
+## How it works
+
+The grilling step follows Matt Pocock's grill-me method (MIT):
+map the idea as a tree of decisions, settle them round by round, and look facts up instead of
+guessing. sleepytoken's change is that nobody is awake to answer, so the agent answers each question
+itself, citing the notes and sessions the idea came from.
+
+## Sponsors
+
+
+  Made in Türkiye 🇹🇷 by erKam Yaman, the creator of Rust Anything
+  sleepytoken is free and open source. If it helps your work, sponsoring keeps it going.
+
+
+  
+    
+      
+      
+    
+  
+
+
+  
+    
+      
+      
+    
+  
+
+
+  
+    
+      
+      
+    
+  
+
+
+  
+  
+
+
+## Contributing
+
+Issues and pull requests are welcome. A new agent is a few lines in `src/agents.rs`; a new idea
+source is one function in `src/sources/`. Run `cargo fmt`, `cargo clippy --all-targets -- -D warnings`
+and `cargo test` before sending a change.
+
+## License
+
+MIT © Erkam Yaman. Everything the agents make in your folders is yours.
