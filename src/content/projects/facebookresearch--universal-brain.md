@@ -5,13 +5,13 @@ name: "universal-brain"
 fullName: "facebookresearch/universal-brain"
 description: "Universal Brain Model: a single foundation model for EEG, MEG, iEEG, fMRI and fNIRS"
 sourceUrl: "https://github.com/facebookresearch/universal-brain"
-stars: 931
-forks: 99
+stars: 1438
+forks: 188
 language: "Jupyter Notebook"
 topics: []
 license: "MIT"
 defaultBranch: "main"
-snapshotDate: "2026-12-10"
+snapshotDate: "2026-12-12"
 pushedAt: "2026-12-09T14:21:23Z"
 ---
 

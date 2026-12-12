@@ -11,7 +11,7 @@ language: "未知"
 topics: ["bip39", "bitcoin", "electrum", "gpu", "offline", "password-recovery", "seed-recovery", "wallet-recovery"]
 license: "GPL-2.0"
 defaultBranch: "main"
-snapshotDate: "2026-12-11"
+snapshotDate: "2026-12-12"
 pushedAt: "2026-12-11T00:34:55Z"
 ---
 

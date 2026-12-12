@@ -5,14 +5,14 @@ name: "awesome-free-ai-apis"
 fullName: "RitOnchain/awesome-free-ai-apis"
 description: "Curated factory of every free AI API : 89 verified providers, 458 free models & upto 200,000 free requests a month."
 sourceUrl: "https://github.com/RitOnchain/awesome-free-ai-apis"
-stars: 1282
-forks: 157
+stars: 2403
+forks: 286
 language: "Python"
 topics: ["awesome-list", "free-llm-api"]
 license: "NOASSERTION"
 homepage: "https://x.com/RitOnchain"
 defaultBranch: "main"
-snapshotDate: "2026-12-11"
+snapshotDate: "2026-12-12"
 pushedAt: "2026-12-10T21:54:21Z"
 ---
 
