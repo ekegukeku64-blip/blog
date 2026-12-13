@@ -5,14 +5,14 @@ name: "all-uncensored-ai"
 fullName: "51bodila/all-uncensored-ai"
 description: "Your own uncensored AI on your computer or phone. One command checks your device, picks the best ranked model, installs and tunes it in Ollama. Free, offline, private."
 sourceUrl: "https://github.com/51bodila/all-uncensored-ai"
-stars: 5515
-forks: 558
+stars: 6053
+forks: 619
 language: "Python"
 topics: ["abliterated", "cli", "gguf", "llm", "local-ai", "local-llm", "offline-ai", "ollama"]
 license: "MIT"
 homepage: "https://0xcodila.com/uncensored-ai/"
 defaultBranch: "main"
-snapshotDate: "2026-12-12"
+snapshotDate: "2026-12-13"
 pushedAt: "2026-12-10T23:26:39Z"
 ---
 

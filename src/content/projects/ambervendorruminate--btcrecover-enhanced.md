@@ -6,12 +6,12 @@ fullName: "AmberVendorRuminate/btcrecover-Enhanced"
 description: "Unofficial enhanced fork of btcrecover 0.17.13 (GPL-2.0). Wizard instead of CLI, wallet/KDF auto-detect, checkpointed GPU runs, seed-typo model, reports. Windows x64, offline."
 sourceUrl: "https://github.com/AmberVendorRuminate/btcrecover-Enhanced"
 stars: 474
-forks: 51
+forks: 52
 language: "未知"
 topics: ["bip39", "bitcoin", "electrum", "gpu", "offline", "password-recovery", "seed-recovery", "wallet-recovery"]
 license: "GPL-2.0"
 defaultBranch: "main"
-snapshotDate: "2026-12-12"
+snapshotDate: "2026-12-13"
 pushedAt: "2026-12-11T00:34:55Z"
 ---
 

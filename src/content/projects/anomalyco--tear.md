@@ -5,14 +5,14 @@ name: "tear"
 fullName: "anomalyco/tear"
 description: "Deterministic simulation and model-based testing. Verify your code."
 sourceUrl: "https://github.com/anomalyco/tear"
-stars: 1604
-forks: 40
+stars: 1705
+forks: 45
 language: "TypeScript"
 topics: []
 license: "MIT"
 defaultBranch: "dev"
-snapshotDate: "2026-12-12"
-pushedAt: "2026-12-12T11:16:34Z"
+snapshotDate: "2026-12-13"
+pushedAt: "2026-12-13T12:40:08Z"
 ---
 
 > 本页保存的是公开项目资料快照，阅读过程不需要连接 GitHub。
