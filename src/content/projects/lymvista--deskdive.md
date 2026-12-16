@@ -5,15 +5,15 @@ name: "DeskDive"
 fullName: "lymvista/DeskDive"
 description: "Open-source 16 MB Rust alternative to OpenAI Skydive for Linux, Windows & macOS. <6 ms capture, DeepSeek / Gemini Live / Ollama / any model + stdio MCP."
 sourceUrl: "https://github.com/lymvista/DeskDive"
-stars: 32
-forks: 5
+stars: 226
+forks: 28
 language: "Rust"
 topics: ["codex", "computer-use", "computer-use-agent", "deepseek", "desktop-agent", "desktop-automation", "gemini-live", "gui-agent"]
 license: "Apache-2.0"
 homepage: "https://lymvista.github.io/DeskDive/"
 defaultBranch: "main"
 snapshotDate: "2026-12-16"
-pushedAt: "2026-12-15T17:11:35Z"
+pushedAt: "2026-12-16T06:10:05Z"
 ---
 
 > 本页保存的是公开项目资料快照，阅读过程不需要连接 GitHub。
@@ -74,7 +74,7 @@ irm https://raw.githubusercontent.com/lymvista/DeskDive/main/scripts/install.ps1
 cargo install --locked --git https://github.com/lymvista/DeskDive
 ```
 
-Prebuilt `v0.1.0` archives published on GitHub Releases:
+Prebuilt `v0.2.0` archives published on GitHub Releases:
 
 | Target | Archive | Platform |
 | --- | --- | --- |
@@ -122,6 +122,25 @@ Primary tested on Linux X11; prebuilt macOS and Windows archives ship on every r
    deskdive bench --output runs/local --json
    ```
 
+### Wayland or X11?
+
+On Linux, DeskDive detects your display server by itself and checks that it actually answers, so a Wayland desktop that also offers XWayland is recognised as Wayland. Run `deskdive doctor` to see what it found and why.
+
+In the rare case it cannot tell (for example a nested compositor), it asks once. Answer `y` to "Remember this choice?" to stop being asked. Where nobody can be asked (no terminal, or `deskdive mcp`, which never prompts because its stdin carries the protocol), it uses what the session itself declares, as DeskDive did before it could tell, and logs which one and how to choose. An invalid choice, such as a mistyped `DESKDIVE_SESSION`, is an error even at a terminal, and so is a session you named with `--session` or `DESKDIVE_SESSION` that cannot be started. `deskdive mcp` and `deskdive run --headless` need no desktop, so when the one DeskDive found is unusable (a dead socket, a build without Wayland, no capture helper) they start without desktop actions and say why.
+
+```sh
+deskdive run --session wayland     # choose explicitly; also: --session x11
+DESKDIVE_SESSION=x11 deskdive run  # same, from the environment
+deskdive run --forget-session      # clear a remembered answer
+deskdive mcp --print-config --session wayland  # the printed command keeps --session
+deskdive register                  # on KDE Plasma: add KWin permissions to ~/.local/share/applications/deskdive.desktop
+deskdive register --overwrite      # update an existing desktop entry, preserving unrelated keys
+```
+
+Wayland support is in development and feature-gated: build with `--features wayland` (`cargo install --locked --features wayland --git https://github.com/lymvista/DeskDive`). Native Wayland can capture the screen today (with `grim` on wlroots compositors such as Sway and Hyprland, or KWin's `org.kde.KWin.ScreenShot2` interface on KDE Plasma, with `spectacle` as a startup or runtime fallback). On KDE Plasma, run `deskdive register` once (or `deskdive register --overwrite` to update an existing entry) so KWin authorizes ScreenShot2; `doctor` only reports whether that entry is present. KDE captures each output at its native resolution and reports its real scale factor. Native Wayland cannot move the mouse or press keys yet, and it has no HUD. Because nothing could take control back or show what is happening, a session without input control refuses every action that acts on the desktop (clicks, typing, and also opening URLs, launching apps and focusing windows) and allows only observing, annotating and stopping.
+
+Until that lands, a Wayland desktop that also offers XWayland keeps being driven through XWayland, exactly as before, and `doctor` says so. Choose native Wayland with `--session wayland`. Without the feature, that option explains how to rebuild.
+
 ---
 
 ## How DeskDive works
@@ -130,7 +149,7 @@ Primary tested on Linux X11; prebuilt macOS and Windows archives ship on every r
 
 Traditional screenshot-loop computer-use agents stall between every click on cloud round-trips. DeskDive separates planning from high-speed local execution, OS state verification, and safety gating while keeping every stage hot-swappable in `deskdive.example.toml`:
 
-- **Any-model planner & voice routing**: Preconfigured profiles support `deepseek-chat` fast mode (`fast`), low-thinking mode (`reason`), bidirectional voice over `models/gemini-4-live` (`live`), OpenAI-compatible endpoints, local Ollama, and custom gateway routing (`router` via `DESKDIVE_ROUTER_KEY`).
+- **Any-model planner & voice routing**: Preconfigured profiles support `deepseek-chat` fast mode (`fast`), low-thinking mode (`reason`), bidirectional voice over `models/gemini-4-live` (`live`), OpenAI-compatible or local Whisper STT (`openai-transcribe` / `openai-stt`, keyless on local/custom endpoints with automatic non-streaming fallback), OpenAI-compatible chat endpoints, local Ollama, and custom gateway routing (`router` via `DESKDIVE_ROUTER_KEY`).
 - **Capture-excluded click-through Rust HUD**: The floating top pill docks centered over your workspace, renders click-through focus rectangles, and is excluded from DeskDive's own `MIT-SHM` screen capture frames (verified pixel-identical).
 - **Microsecond OS checks + optional RTX 4090 CUDA workers (`engine/`)**: Fast local window-focus predicates verify routine actions in microseconds, while optional local GPU workers deliver `Dexter-1-0.8B` pointer steps in `24.83 ms` (`engine/dexter`) and `VLX-Decide-1.0-2B` post-action visual verification at `12/12` accuracy (`engine/vlx`).
 
@@ -142,7 +161,7 @@ Traditional screenshot-loop computer-use agents stall between every click on clo
 
 *Comparison verified as of December 2026.*
 
-| Dimension | DeskDive (`v0.1.0`) | OpenAI Skydive |
+| Dimension | DeskDive (`v0.2.0`) | OpenAI Skydive |
 | --- | --- | --- |
 | **License** | `MIT OR Apache-2.0` | Proprietary |
 | **Models** | **Any model** (DeepSeek, Gemini 4 Live, Ollama, OpenAI-compatible APIs, local CUDA Dexter-1-0.8B and VLX-Decide-1.0-2B) | OpenAI models only |
@@ -185,10 +204,10 @@ Local Rust execution adds almost zero overhead, so real responsiveness is bounde
 DeskDive is a native Rust open-source alternative to OpenAI Skydive that streams screen frames and voice or text commands to AI models you choose. It ships as a single 16.3 MB binary with click-through screen overlays, physical cursor takeover, and an MCP stdio server.
 
 **Which AI models can I use with DeskDive?**
-DeskDive supports DeepSeek (`deepseek-chat` fast or low reasoning), Google Gemini 4 Live, local Ollama instances, OpenAI-compatible HTTP endpoints, and custom routing gateways, plus optional RTX 4090 CUDA workers for Dexter-1-0.8B and VLX-Decide-1.0-2B.
+DeskDive supports DeepSeek (`deepseek-chat` fast or low reasoning), Google Gemini 4 Live, OpenAI-compatible or local Whisper STT (`openai-transcribe` / `openai-stt`, keyless on custom endpoints), local Ollama instances, OpenAI-compatible HTTP endpoints, and custom routing gateways, plus optional RTX 4090 CUDA workers for Dexter-1-0.8B and VLX-Decide-1.0-2B.
 
 **Does DeskDive require macOS or a ChatGPT Pro subscription?**
-No. While OpenAI Skydive requires the macOS ChatGPT desktop app and a ChatGPT Pro or Business Premium subscription, DeskDive ships standalone v0.1.0 builds for Linux, Windows, and macOS and uses whichever API key or local model you configure in `~/.config/deskdive/env` or TOML.
+No. While OpenAI Skydive requires the macOS ChatGPT desktop app and a ChatGPT Pro or Business Premium subscription, DeskDive ships standalone v0.2.0 builds for Linux, Windows, and macOS and uses whichever API key or local model you configure in `~/.config/deskdive/env` or TOML.
 
 **How fast is DeskDive?**
 On an i9-14900KF and RTX 4090 running Linux X11, 1080p screen capture takes `5.74 ms` p50, OS window-focus checks take `2.3 us`, full 20-step GUI control loops run at `49.32 ms` per step (~20 actions/sec), Dexter-1-0.8B pointer steps run in `24.83 ms` (~40 steps/sec), and HUD `Stop` acknowledgement completes in `10.74 ms`.

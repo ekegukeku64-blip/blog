@@ -5,8 +5,8 @@ name: "awesome-ai-infographics"
 fullName: "gongnyang/awesome-ai-infographics"
 description: "AI 에이전트가 덱·대시보드를 만들 때 가져다 쓰는 시각화 조각 모음 · Visualization pieces for AI agents building decks and dashboards"
 sourceUrl: "https://github.com/gongnyang/awesome-ai-infographics"
-stars: 55
-forks: 2
+stars: 89
+forks: 8
 language: "HTML"
 topics: []
 license: "MIT"

@@ -5,8 +5,8 @@ name: "obliterate-model"
 fullName: "0xSero/obliterate-model"
 description: "Agent skill for native-format refusal-direction ablation (OBLITERATUS) on any LLM (BF16/FP8/MXFP4/NVFP4, MoE, Hyper-Connections, CoT, speculative decoding) with Grid-Aware quantization and watchdog HuggingFace publishing."
 sourceUrl: "https://github.com/0xSero/obliterate-model"
-stars: 60
-forks: 12
+stars: 156
+forks: 30
 language: "Python"
 topics: []
 license: "MIT"

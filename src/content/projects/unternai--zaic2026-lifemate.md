@@ -5,8 +5,8 @@ name: "ZAIC2026-LifeMate"
 fullName: "UnternAI/ZAIC2026-LifeMate"
 description: "Zalo AI Challenge 2026 · LifeMate | Fusion-in-Thought by Team TrustedAI"
 sourceUrl: "https://github.com/UnternAI/ZAIC2026-LifeMate"
-stars: 88
-forks: 17
+stars: 96
+forks: 19
 language: "Python"
 topics: ["lifemate", "speech-recognition", "zaic"]
 license: "未标注"
