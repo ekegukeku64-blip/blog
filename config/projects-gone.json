@@ -1,10 +1,14 @@
 {
-  "checkedAt": "2026-12-15T19:14:44Z",
+  "checkedAt": "2026-12-18T04:54:13Z",
   "note": "仓库已从 GitHub 删除或转为私有；链接会 404，页面上不再做成可点击的按钮。",
   "projects": [
     {
       "fullName": "001x1/Multi-Crypto-Flashing-Tool",
       "seenIn": "src/content/posts/daily-2026-06-02.md"
+    },
+    {
+      "fullName": "51bodila/101-percent-of-astra-6\\.3",
+      "seenIn": "src/content/posts/daily-2026-12-18.md"
     },
     {
       "fullName": "755-Jade-Dagger34/Marvel-Rivals-Helper",
