@@ -5,15 +5,15 @@ name: "Sharkode"
 fullName: "challmy/Sharkode"
 description: "用手机接手电脑上的 Codex 和 Cursor，查看进度、语音回复、远程操作。Control desktop AI coding sessions from your phone or tablet. Personal, non-commercial use only."
 sourceUrl: "https://github.com/challmy/Sharkode"
-stars: 336
-forks: 48
-language: "Go"
+stars: 394
+forks: 63
+language: "Swift"
 topics: ["android", "codex", "cursor", "go", "ios", "macos", "remote-control", "remote-desktop"]
 license: "NOASSERTION"
 homepage: "https://sharkode.cn"
 defaultBranch: "main"
-snapshotDate: "2026-12-18"
-pushedAt: "2026-12-17T12:03:21Z"
+snapshotDate: "2026-12-19"
+pushedAt: "2026-12-19T00:46:33Z"
 ---
 
 > 本页保存的是公开项目资料快照，阅读过程不需要连接 GitHub。
@@ -150,6 +150,10 @@ mkdir -p build
 
 This produces the x64 host executable. Supply WebView2 and the video helper separately. See Windows capture.
 
+
+## Sharkode Pilot
+
+Set up and test Pilot on a Mac host. Connect a paired phone directly to the main display. Voice commands use your own speech and model configuration. Pilot and Skydive share the mobile access policy.
 
 ## Connect to your own services
 
@@ -329,6 +333,10 @@ mkdir -p build
 
 这条命令生成 x64 主程序。运行所需的 WebView2 和视频助手需要另行准备，详见 Windows 窗口采集。
 
+
+## Sharkode Pilot
+
+在 Mac 上配置模型及权限，手机直连主屏幕后选择 Pilot。移动端与 Skydive 共用权益开关。参见 Pilot 配置和测试。
 
 ## 接入自建服务
 

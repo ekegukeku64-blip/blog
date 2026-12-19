@@ -5,20 +5,20 @@ name: "divemakeup"
 fullName: "web-casa/divemakeup"
 description: "Open-source ~30 MB Go alternative to OpenAI Skydive for macOS 14+, Windows & Linux — real-time voice, click-through screen annotation, read-only by default, BYOK (Qwen, Gemini Live, OpenAI, Ollama) & MCP."
 sourceUrl: "https://github.com/web-casa/divemakeup"
-stars: 177
-forks: 19
+stars: 802
+forks: 50
 language: "Go"
 topics: ["ai-agent", "byok", "computer-use", "computer-use-agent", "desktop-agent", "desktop-automation", "gemini-live", "linux"]
 license: "NOASSERTION"
 homepage: "https://dive.makeup"
 defaultBranch: "main"
-snapshotDate: "2026-12-18"
-pushedAt: "2026-12-18T03:26:17Z"
+snapshotDate: "2026-12-19"
+pushedAt: "2026-12-18T18:57:56Z"
 ---
 
 > 本页保存的是公开项目资料快照，阅读过程不需要连接 GitHub。
 
-English · 简体中文
+English · 简体中文 · 繁體中文 · 日本語 · 한국어 · Deutsch · Español · Français
 
 
   
@@ -37,7 +37,7 @@ English · 简体中文
 
   Skydive Alternative ·
   Screenshots ·
-  What's New in v0.4.1 ·
+  What's New in v0.5.1 ·
   Downloads ·
   Quick Start ·
   Architecture ·
@@ -51,7 +51,7 @@ English · 简体中文
 
 If you like the live screen-annotation and voice-guided desktop workflow pioneered by **OpenAI Skydive**, but need **Windows 10/11 &amp; Linux support**, **macOS 14+ compatibility**, **open-source auditability**, or **bring-your-own models (BYOK) &amp; local `$0` tutoring**, **Dive Makeup** is built cleanly from scratch for that exact role:
 
-| Dimension | OpenAI Skydive (Proprietary) | Dive Makeup v0.4.1 (Open-Source Alternative) |
+| Dimension | OpenAI Skydive (Proprietary) | Dive Makeup v0.5.1 (Open-Source Alternative) |
 | :--- | :--- | :--- |
 | **OS Support** | macOS 26+ only at launch | **macOS 14+ (`arm64`/`amd64`)**, **Windows 10/11 (`amd64`/`arm64`)**, **Linux Wayland &amp; X11 (`amd64`/`arm64`)** |
 | **License &amp; Runtime** | Closed-source companion inside ChatGPT | **100% Clean-Room Apache-2.0** pure Go + MyGo `v1.0.0-beta.14` Native GPU (~30 MB RSS, zero Electron / WebView) |
@@ -63,13 +63,13 @@ If you like the live screen-annotation and voice-guided desktop workflow pioneer
 
 ## Product Screenshots
 
-Every screenshot below is captured directly from Dive Makeup `v0.4.0` running natively on real macOS 14, real Windows 11, and MyGo's native GPU renderer.
+Every screenshot below is captured directly from Dive Makeup `v0.5.1` running natively on macOS 14 Sonoma (2× Retina CoreText SF Pro) and Windows 11 24H2 (Direct3D 11).
 
 
   
     
       
-      Real macOS 14 Sonoma — Native menu bar icon + floating click-safe LiveBar
+      Real macOS 14 Sonoma (2× Retina) — Native menu bar + floating click-safe LiveBar
     
     
       
@@ -79,17 +79,27 @@ Every screenshot below is captured directly from Dive Makeup `v0.4.0` running na
   
     
       
-      4-Tier Model Studio (Realtime) — Qwen3.8 Omni, Gemini 4 Live, OpenAI Realtime &amp; Custom BYOK
+      Master-Detail Model Studio (Required Primary) — Qwen3.8 Omni, Gemini 4 Live, OpenAI Realtime, Doubao-Seed-Realtime-1.0 &amp; Custom / Responses API
     
     
       
-      L0/L1 Decision Routing — Local Rules, Gemini Decision 2, Cloudflare Clef &amp; Fast Structured LLM
+      Role Routing (L1 / L2 / L3) — Independent routing for Decision, Visual Grounding, Deep Planner &amp; Voice
     
   
   
     
       
-      One-Click Profiles &amp; L2 Grounding — Offline / Local / Hybrid / Flagship + AX → VLM hybrid grounding
+      Built-in Local LLM Engine — Managed llama-server (Thin &amp; Bundled) + auto-detected Ollama / LM Studio
+    
+    
+      
+      3 Built-in Offline Sandboxes — Try live circling &amp; verification immediately with zero API key
+    
+  
+  
+    
+      
+      API Keys Vault — Unified OS Keychain credential storage with per-provider connection probes
     
     
       
@@ -99,7 +109,7 @@ Every screenshot below is captured directly from Dive Makeup `v0.4.0` running na
   
     
       
-      Whiteboard DSL v2 Overlay — Click-through vector callouts over built-in zero-key practice sandboxes
+      M1.5 Isolated Approval Window — Separate OS process requiring read-to-bottom + 350ms armed click
     
     
       
@@ -108,14 +118,42 @@ Every screenshot below is captured directly from Dive Makeup `v0.4.0` running na
   
 
 
+More 2× Retina Screens (Onboarding Welcome &amp; Privacy Guardrails)
+
+
+  
+    
+      
+      Zero-Friction Onboarding — Read-only M1 tutor intro &amp; instant offline sandbox entry
+    
+    
+      
+      Privacy &amp; Budget Guardrails — Password-manager auto-pause, Private Mode &amp; spend caps
+    
+  
+
+
 ---
 
-## What's New in v0.4.1
+## What's New in v0.5.1
 
-`v0.4.1` upgrades the UI engine to **MyGo `v1.0.0-beta.14`** and hardens daily desktop reliability, model capability clarity, and safety guarantees (extending the adversarial matrix to **S01–S32**):
+`v0.5.1` builds on the `v0.5.0` **Master-Detail Model Studio & Embedded Local LLM Engine** (Thin & Bundled distributions) with native **Doubao-Seed-Realtime-1.0**, full-chain **OpenAI `/v1/responses` (`store: false`)**, hardened macOS/Windows focus & audio reliability, and a 5-pillar pure-Go **Voice UX & Full-Duplex Engine**:
 
-| Pillar | Capabilities Delivered in v0.4.1 |
+| Pillar | Capabilities Delivered in v0.5.0 – v0.5.1 |
 | :--- | :--- |
+| **Native Doubao Realtime & OpenAI Responses** | Added native **`Doubao-Seed-Realtime-1.0`** JSON V3 WebSocket primary provider with strict dual-key isolation (`openspeech.bytedance.com` vs Volcengine Ark), response-ID fencing & idle mute hints; added full-chain **OpenAI `/v1/responses`** (`"store": false` mandatory) across Custom Primary, L3 Planner, and `dive-runtime`. |
+| **Pure-Go Voice UX & Full-Duplex Engine** | Unified `MicArbiter` / `MicLease` + production Hands-Free streaming, two-tier idle token protection (**60s soft sleep + 400ms Pre-roll ring** with monotonic `FrameSeq` & zero-duplicate wake, **10m hard idle disconnect**), decoder-read-driven `PlaybackReference` + opt-in experimental `CorrelatedEchoFilter`, capability-tiered 4-state `TurnJudge`, zero-free-text `SessionLedger` + `PoliteScheduler`, and offline zero-network `dive-launcher --replay-turns`. |
+| **Master-Detail Studio & Built-in Local LLM** | Two-column Master-Detail Model Studio with required/optional role badges, cancellable per-role draft probes, collapsed 920×640-safe preset chips, embedded `llama-server` GGUF engine (Thin + Bundled packages), and 8-language UI + READMEs (`en`, `zh-CN`, `zh-TW`, `ja`, `ko`, `de`, `es`, `fr`). |
+| **OS Focus, Audio & Diagnostic Hardening** | Broker post-approval bounded focus recovery wait (`<=400ms`), broker-authoritative `TargetPID` + fail-closed macOS/Windows `ActionFocusWindow` verification, WASAPI Bluetooth mic transient auto-recovery, LiveBar `WorkArea` dock persistence, Qwen `response.done` tool buffering, Gemini `inputTranscription`, whole-page vs cursor deictic resolution, and Gate-2d-compliant `SanitizedSupportReport` atomic `0600` export. |
+
+
+v0.4.1 – v0.4.2 Highlights (Glacier Silk UI, Safety S01–S32 &amp; Code Signing)
+
+`v0.5.1` refined the desktop experience on **MyGo `v1.0.0-beta.14`** with a redesigned **Primary / Role Routing / API Keys Vault** configuration workflow, Glacier Silk 2× Retina UI polish, and hardened safety &amp; signing guarantees (adversarial matrix **S01–S32**):
+
+| Pillar | Capabilities Delivered in v0.4.1 – v0.4.2 |
+| :--- | :--- |
+| **Glacier Silk UI &amp; Simplified Model Studio** | Rebuilt **Models &amp; Keys** into three focused views (**Primary** with 4 one-click profiles, **Role Routing** for L1/L2/L3 &amp; Voice, and **API Keys Vault** backed by OS Keychain), paired with Fluent-inspired Glacier Silk surfaces and native CoreText/DirectWrite 2× typography. |
 | **MyGo `beta.14` &amp; Interactive Controls** | Native `ui.ShortcutRecorder` in **Control Center → General** with atomic register-new-then-unregister-old rebinding, OS-reserved conflict blocking &amp; rollback, plus strictly opt-in **Check for Updates** in **About** (zero background network, SSRF-hardened official release API). |
 | **Realtime Capability Catalog &amp; Harness** | Explicit modality/function-calling capability matrix (flagging GLM video-FC limitations &amp; verifying OpenAI `gpt-realtime-2.1` wire contracts), typed `RunPausedClarification` pauses, 3-turn unsubmitted planner refusal circuit breaker, interior-masked unchanged-screen advisory, and fail-closed `CheckpointState` resume. |
 | **Defense-in-Depth Safety (S01–S32)** | Non-bypassable **`window_close` hard floor** (`Cmd+Q` / `Ctrl+Q` / `Alt+F4` / `Cmd+W` / `Ctrl+W` / `AXCloseButton` / 8-language close phrases), single trusted-boundary hotkey canonicalization (`primary+x`, `shift+enter`), pre-dispatch bounded `<=150ms` settle `VerifyTargetPatchStable` (never revives a drift mismatch), and bounded opt-in `<=24px` gentle mouse jitter dead-zone. |
@@ -199,9 +237,9 @@ Developer Gates, License Audit &amp; Reproducible Local Packaging Commands
 ./scripts/check_third_party_licenses.sh
 
 # Build reproducible installers locally
-VERSION=0.4.1 ARCH=arm64 ./scripts/package_macos.sh
-VERSION=0.4.1 ARCH=amd64 ./scripts/package_windows.sh
-VERSION=0.4.1 ARCH=amd64 ./scripts/package_linux.sh
+VERSION=0.5.1 ARCH=arm64 ./scripts/package_macos.sh
+VERSION=0.5.1 ARCH=amd64 ./scripts/package_windows.sh
+VERSION=0.5.1 ARCH=amd64 ./scripts/package_linux.sh
 ```
 
 

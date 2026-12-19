@@ -8,11 +8,11 @@ sourceUrl: "https://github.com/arkanapatrick/AI-Waifu-Generator"
 stars: 502
 forks: 0
 language: "Python"
-topics: ["ai-chatbot", "ai-chatbots", "anime-api", "anime-dl", "anime-kai", "anime-sama-fr", "animebot", "chubai"]
+topics: ["adult-api", "ai-animation-generator", "ai-companion", "ai-image-generator-free", "anime-api", "anime-downloader", "anime-streaming", "anime-website"]
 license: "MIT"
 homepage: "https://dchai.in/g/github.com/ss"
 defaultBranch: "main"
-snapshotDate: "2026-12-18"
+snapshotDate: "2026-12-19"
 pushedAt: "2026-12-17T18:15:09Z"
 ---
 

@@ -5,56 +5,93 @@ name: "stardive"
 fullName: "DanielOu1208/stardive"
 description: "Voice-driven agent that operates an iPhone in real time, running on the phone."
 sourceUrl: "https://github.com/DanielOu1208/stardive"
-stars: 143
-forks: 31
+stars: 440
+forks: 83
 language: "Swift"
 topics: ["ai-agent", "ios", "iphone", "swift", "voice-agent"]
 license: "Apache-2.0"
 defaultBranch: "main"
-snapshotDate: "2026-12-17"
-pushedAt: "2026-12-16T10:24:45Z"
+snapshotDate: "2026-12-19"
+pushedAt: "2026-12-18T23:19:34Z"
 ---
 
 > 本页保存的是公开项目资料快照，阅读过程不需要连接 GitHub。
 
-# Stardive
+# *图片：Stardive*
 
 
-  Tell your iPhone what to do, and watch it happen.
+  Tell your iPhone what to do, and watch&nbsp;it&nbsp;happen.
 
 
-  Getting started ·
+  
+  
+  
+
+
+  Download IPAs ·
+  Build from source ·
+  Models ·
   How it works ·
-  Privacy and safety
+  Privacy
+
+
+Stardive is a voice agent that runs on your iPhone. Tell it what you want to do and it taps, types and swipes across apps. The Dynamic Island shows what it heard and what it's doing.
 
 
   
+    
+      
+      Calculator
+      Multiplies 5 by 5 and shows 25.
+    
+    
+      
+      Google Translate
+      Translates “hello” into Japanese.
+    
+    
+      
+      ChatGPT
+      Drafts a question about the fastest car sold in Canada.
+    
   
-  
 
 
----
+  Select a clip for sound ·
+  Full demo on X (36s)
 
-Stardive is a voice agent that operates an iPhone in real time, running on the phone itself. Say "open the calculator and multiply twelve by twelve" and it taps, types and swipes through your apps while the Dynamic Island shows what it's doing. Think OpenAI's Skydive, for iPhone.
 
 ## Features
 
-- **Starts before you finish.** A turn begins two words into your sentence. Safe steps, like opening an app, run at once; typing and anything risky wait for the whole sentence.
-- **Fast.** The first action arrives 0.3 to 0.5 s after the model is asked. "Open the calculator and multiply 12 times 12" from the Home Screen is done 1.8 s after the sentence ends (iPhone 15 Pro Max).
+- **Starts before you finish.** With live transcription, a turn can begin two words into your sentence. Safe steps, like opening an app, run at once; typing and anything risky wait for the whole sentence.
+- **Fast.** On an iPhone 15 Pro Max, the first action arrived 0.3 to 0.5 seconds after the model was asked.
 - **Acts as the answer streams.** The model replies in plain action lines that run as they arrive, and consecutive taps reach the phone in one request.
-- **Interruptible.** Speak to change course. "Stop", "home" and "scroll down" never wait for a model.
-- **A countdown before anything risky.** Sending, posting, paying and deleting wait three seconds, with Cancel in the island.
+- **Interruptible.** Speak to change course. Once transcribed, "stop", "home" and "scroll down" run without calling the action model.
+- **A countdown for risky actions.** By default, Stardive gives you three seconds to cancel when it detects a send, post, payment or deletion.
 - **Dynamic Island.** What it heard, what it's doing, and a Stop button.
-- **No account.** Your own Soniox and OpenRouter keys, kept in the Keychain.
+- **No Stardive account.** Your provider keys stay in the iPhone Keychain.
 
 ## Getting started
 
-Stardive is built from source and installed with your own developer signing. You need:
+### Download IPAs
+
+To skip compiling, download **both** files from the latest release:
+
+- Stardive.ipa is the voice app.
+- iCTRLUITests-Runner.ipa reads the screen and performs taps, typing and swipes.
+
+Verify the checksums, then **sign both IPAs with your own Apple account**. The installation guide uses a Mac with Xcode 27 to prepare an iPhone running iOS 27 or later. Windows and Linux setup hasn't been verified.
+
+**Upgrading from beta 1?** Update both apps and relaunch the runner. The typing fix requires the new runner even if the old one still connects.
+
+### Build from source
+
+To build and sign Stardive yourself, you need:
 
 - **A Mac with Xcode 27,** signed in with your Apple ID under Xcode → Settings → Accounts.
 - **An iPhone on iOS 27** with Developer Mode on (Settings → Privacy & Security → Developer Mode), connected by cable, unlocked and trusting the Mac. Open Xcode → Window → Devices and Simulators once so Xcode prepares it for development.
 - **XcodeGen and `iproxy`:** `brew install xcodegen libusbmuxd`. The scripts use the Python 3 that comes with Xcode, with no extra packages.
-- **API keys** for [OpenRouter](https://openrouter.ai/settings/keys) and [Soniox](https://console.soniox.com/). Their charges apply.
+- **An [OpenRouter key](https://openrouter.ai/settings/keys)** for actions and optionally voice input. A [Soniox key](https://console.soniox.com/) is optional. Provider charges apply.
 
 Then:
 
@@ -65,44 +102,83 @@ Then:
    cd stardive
    ```
 
-2. **Install and start the runner,** the on-phone service that performs the touches. Use your phone's identifier from `xcrun devicectl list devices` as ``, and a bundle prefix of your own in place of `com.yourname`. The build finds your signing team in the keychain and downloads about 215 MB the first time.
+2. **Install and start the runner,** the on-phone service that performs the touches. Find your connected iPhone's **UDID**. The default `Identifier` column shows a CoreDevice UUID that `iproxy` can't use.
 
    ```sh
+   xcrun devicectl list devices --filter "connectionProperties.transportType == 'wired'" \
+     --hide-default-columns --columns Name UDID
+   ```
+
+   Replace `` with your iPhone's UDID and `com.yourname` with your own bundle prefix. Keep using this terminal through step 4. The build finds your signing team in the keychain and downloads about 215 MB the first time.
+
+   ```sh
+   export STARDIVE_DEVICE=''
    cd vendor/iCTRL
    ICTRL_BUNDLE_PREFIX=com.yourname.stardive make ipa
-   xcrun devicectl device install app --device  iCTRLUITests-Runner.ipa
-   xcrun devicectl device process launch --device  com.yourname.stardive.ictrl.uitests.xctrunner
+   xcrun devicectl device install app --device "$STARDIVE_DEVICE" iCTRLUITests-Runner.ipa
+   xcrun devicectl device process launch --device "$STARDIVE_DEVICE" com.yourname.stardive.ictrl.uitests.xctrunner
    cd ../..
    ```
 
    On the phone, allow its notifications, and Local Network if asked. If iOS says the developer is untrusted, trust it under Settings → General → VPN & Device Management and launch again.
 
-3. **Connect your Mac to the runner.** Forward the two ports, then pair: long-press the "Authorization Request" notification on the phone and choose Allow.
+3. **Connect your Mac to the runner.** Forward the runner port (8200) and the app port (8201) over USB, then pair. Long-press the "Authorization Request" notification on the phone and choose Allow if the fingerprint matches the one in your terminal.
 
    ```sh
-   iproxy 8200:8200 -u  &
-   iproxy 8201:8201 -u  &
+   iproxy -s 127.0.0.1 -u "$STARDIVE_DEVICE" 8200:8200 8201:8201 &
    python3 vendor/iCTRL/Scripts/ictrl_rpc.py --host 127.0.0.1:8200 pair --name my-mac
    ```
 
-4. **Sign and install the app, then give it your keys.** In `Config/Local.xcconfig`, set `STARDIVE_BUNDLE_PREFIX` to your prefix and `DEVELOPMENT_TEAM` to the team the runner build found.
+   If pairing reports `Connection reset by peer`, check that the runner is running and that `STARDIVE_DEVICE` holds the UDID from step 2. Stop any old `iproxy` jobs on these ports before restarting the forward. Even before pairing, `curl --max-time 5 http://127.0.0.1:8200/whoami` should return a `device_id`.
+
+4. **Sign and install the app.** In `Config/Local.xcconfig`, set `STARDIVE_BUNDLE_PREFIX` to your prefix and `DEVELOPMENT_TEAM` to the team the runner build found.
 
    ```sh
    cp Config/Local.xcconfig.example Config/Local.xcconfig
    grep DEVELOPMENT_TEAM vendor/iCTRL/Config/Local.xcconfig    # your team
-   STARDIVE_DEVICE= tools/run_on_phone.sh
-   OPENROUTER_API_KEY=... SONIOX_API_KEY=... tools/push_keys.sh
+   tools/run_on_phone.sh
    ```
 
-   The first launch asks for the microphone and reports a missing key, which the last command fixes.
+5. **Add your keys on the iPhone.** Open Stardive, tap the Settings gear, then choose **OpenRouter** under **API Keys**. Paste your key, optionally tap **Test Connection**, then tap **Save Key**. Repeat for **Soniox** if you use it. A connection test checks the key with the provider, not your balance or access to a particular model.
 
-5. **Talk.** Open Stardive and tap Talk. Approve the app's own pairing request the same way as in step 3, then leave the app and speak.
+   Keys stay in this iPhone’s Keychain. Use **Replace Key** to test a new key before saving it. **Remove Key** deletes the local copy without revoking it at the provider. For debug builds, `tools/push_keys.sh` still accepts `OPENROUTER_API_KEY` and `SONIOX_API_KEY` from your Mac's environment.
+
+6. **Talk.** Choose your models, close Settings and tap **Talk**. Allow microphone access and approve the app's own pairing request from the runner, then leave the app and speak.
 
 The runner stops when the phone restarts; start it again with the `launch` command from step 2. If the Dynamic Island stays empty, turn on Live Activities under Settings → Apps → Stardive.
 
+## Models
+
+Choose **Actions** and **Voice input** independently in Settings or on the main screen before tapping **Talk**. Stop a session to switch. Stardive remembers both choices on this phone.
+
+**Actions** decides what to tap, type or swipe. With OpenRouter, **Automatic** tries DeepSeek V4.1 Flash, then GPT-6.1 Terra if the first model fails before acting. Tap **Actions** to choose a specific model instead. Search by model or provider and tap a star to pin a favorite.
+
+The picker refreshes OpenRouter's public catalog when opened. Pull down to refresh manually. It shows chat models that accept text and screenshots and return text. Models outside **Recommended** may not follow Stardive's action format or tap accurately. Prices are base input and output rates in US dollars per million tokens, not quotes. Image fees and provider rates can differ. If the catalog is offline, Stardive keeps the last successful list.
+
+**Routing** defaults to **Recommended** unless you already chose a route. DeepSeek tries `modal/fast`, `fireworks/ultrafast`, then `particle-ai/us/fast`. Terra tries `openai/fast`, then `openai`. Other models prefer low latency. Fast tiers can cost more than the catalog's base price.
+
+You can instead choose **Ultra Fast** (ultrafast first, then priority and standard, sorted by latency within each tier), **Fastest response** (lowest latency), **Fastest generation** (highest token throughput), or **Cheapest**. A fast first token doesn't guarantee a fast first tap.
+
+**Provider** lists the selected model's OpenRouter endpoints and prices. Choose one to override routing for that model, or choose **Use routing preference** to reset it. **Reasoning** shows the effort levels the model advertises, with **Off** only when supported. Leave it at the model default to send no override. Lower effort can reduce delay but may affect accuracy. Automatic keeps its own settings for DeepSeek and never passes its provider or effort to the Terra fallback.
+
+| Voice input | When Stardive gets the words |
+|---|---|
+| Automatic | Streams through Soniox when its key is present, otherwise uses Apple Speech. |
+| Soniox Realtime or Apple Speech | As you speak. Apple uses on-device recognition when available. |
+| OpenRouter: Scribe v3 Live or Scribe v2 Realtime | As you speak. Requires [Realtime alpha access](https://openrouter.ai/docs/guides/overview/multimodal/realtime). Billing includes silence while connected. |
+| OpenRouter: Whisper v3 Turbo, GPT-4o Mini Transcribe, Nova-3 or Scribe v2 | After a pause. Stardive sends a [recorded command](https://openrouter.ai/docs/guides/overview/multimodal/stt) for transcription. Continuous audio over 30 seconds stops the session instead of executing a fragment. |
+
+After-pause models don't start early. A spoken “stop” must also be transcribed, so use **Stop** or **Cancel** in the Dynamic Island when timing matters.
+
 ## How it works
 
-Your speech streams to Soniox, which returns words as you say them. The loop reads the screen through the runner (a screenshot and a numbered list of what's on it), and a vision model answers with action lines such as `tap 12`, `type "hello"` or `open "Maps"`. The defaults are DeepSeek V4.1 Flash with GPT-6.1 Terra as fallback, set in `Presets.swift`.
+The speech recognizer turns your voice into instructions. The loop reads the screen through the runner (a screenshot and a numbered list of what's on it), and a vision model answers with action lines such as `tap 12`, `type "hello"` or `open "Maps"`. The action presets live in `Presets.swift`.
+
+For a simple request like “Open X and create a new post” or “Open the composer” while in X, Stardive looks for one **Compose post** button instead of guessing screen coordinates. If the target is unclear, it refreshes once. It respects your countdown setting, checks that the editor opened and stops there. It never taps **Post** for this request.
+
+Single taps and grouped taps use the same fast runner method. Stardive groups taps only while the layout can still be trusted, such as on a keypad. For screens at least two seconds old it rechecks the targets before tapping. If two nearby coordinate taps leave the controls unchanged outside a keyboard or keypad, Stardive stops before a third attempt.
+
+After stopping Talk, open **Settings → Diagnostics → Recent taps** to inspect up to 20 tap attempts, newest first. Each entry shows the target, coordinates and age of the screen Stardive used. This list stays in memory and can be cleared. A tap attempt is not proof that the app responded.
 
 | Folder | What's in it |
 |---|---|
@@ -110,7 +186,7 @@ Your speech streams to Soniox, which returns words as you say them. The loop rea
 | `Core/AgentLoop/` | The turn logic: early start, interruption, the risk check |
 | `Core/ActionModels/` | The prompt, the streaming parser and the model presets |
 | `Core/RunnerClient/` | The encrypted connection to the runner |
-| `Core/SonioxSpeech/` | Streaming speech recognition |
+| `Core/SonioxSpeech/` | Soniox and OpenRouter speech recognition |
 | `tools/` | Scripts for running tasks and timing them from a Mac |
 | `vendor/iCTRL/` | The on-phone runner |
 
@@ -119,7 +195,8 @@ Each package has its own tests, which run on the Mac without a phone: `cd Core/A
 ## Privacy and safety
 
 - **A model decides the taps.** It can do anything you can do by touching the phone, it makes mistakes, and text on screen can mislead it. The countdown is a check on control names, not a guarantee. Don't leave it unattended.
-- **What leaves the phone:** your speech goes to Soniox; what you said, a screenshot and the on-screen text go to the model provider through OpenRouter. There is no Stardive server.
+- **Skip action countdowns** is off by default. In Settings → Safety, accepting the warning removes the cancellation window for all actions, including Return and actions flagged by the model. This applies to future Talk sessions until you turn it off. Stop still interrupts ongoing work, but it cannot undo an action.
+- **What leaves the phone:** the selected speech service receives your audio (Soniox, Apple when not on-device, or the transcription provider through OpenRouter). The action model receives the transcript, a screenshot and on-screen text. There is no Stardive server.
 - **The runner** gives full control of the phone to whoever holds a paired key. Approve only the pairing requests you started.
 
 ## Known limits
@@ -130,4 +207,4 @@ Each package has its own tests, which run on the Mac without a phone: `cd Core/A
 
 ## License
 
-Stardive's source code uses the Apache License 2.0. Touch input and screen reading on the phone are provided by iCTRL by OpenMinis, also Apache 2.0, included in `vendor/iCTRL` with one method added for fast grouped taps; see `vendor/VENDORED.md`. Stardive isn't affiliated with or endorsed by OpenAI.
+Stardive's source code uses the Apache License 2.0. Touch input and screen reading on the phone are provided by iCTRL by OpenMinis, also Apache 2.0, included in `vendor/iCTRL` with changes for grouped taps and text entry; see `vendor/VENDORED.md`. Stardive isn't affiliated with or endorsed by OpenAI.

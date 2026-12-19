@@ -5,15 +5,15 @@ name: "lowb"
 fullName: "xuliang2024/lowb"
 description: "AI 订阅卡网比价、自助小店行情与 API 中转站监控雷达（lowb.cc）：聚合 1,400+ 卡网/发卡站 39,500+ 商品报价，对比 ChatGPT Plus/Pro、Claude、Gemini、Grok、Cursor 有货最低价、90 天价格历史与 170+ API 中转站可用率，内置 AI Agent 采购 CLI。AI subscription & API relay price comparison tracker."
 sourceUrl: "https://github.com/xuliang2024/lowb"
-stars: 98
-forks: 9
+stars: 565
+forks: 60
 language: "TypeScript"
 topics: ["ai", "ai-agent", "ai-pricing", "ai-subscription", "api-relay", "chatgpt", "claude", "claude-code"]
 license: "NOASSERTION"
 homepage: "https://lowb.cc"
 defaultBranch: "main"
-snapshotDate: "2026-12-17"
-pushedAt: "2026-12-16T14:46:33Z"
+snapshotDate: "2026-12-19"
+pushedAt: "2026-12-18T06:48:25Z"
 ---
 
 > 本页保存的是公开项目资料快照，阅读过程不需要连接 GitHub。

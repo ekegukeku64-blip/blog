@@ -5,13 +5,13 @@ name: "physika"
 fullName: "voyager-so/physika"
 description: "Physics engine for AI agents. Rigid bodies, fracture and destruction for Blender, up to 15x faster and more correct than Blender bake"
 sourceUrl: "https://github.com/voyager-so/physika"
-stars: 121
-forks: 7
+stars: 482
+forks: 31
 language: "Python"
 topics: ["blender", "blender-addon", "game-development", "gamedev", "jolt-physics", "physics", "physics-engine", "physics-simulation"]
 license: "NOASSERTION"
 defaultBranch: "main"
-snapshotDate: "2026-12-17"
+snapshotDate: "2026-12-19"
 pushedAt: "2026-12-17T04:28:52Z"
 ---
 
