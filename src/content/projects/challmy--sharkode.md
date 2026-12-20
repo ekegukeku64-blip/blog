@@ -5,15 +5,15 @@ name: "Sharkode"
 fullName: "challmy/Sharkode"
 description: "用手机接手电脑上的 Codex 和 Cursor，查看进度、语音回复、远程操作。Control desktop AI coding sessions from your phone or tablet. Personal, non-commercial use only."
 sourceUrl: "https://github.com/challmy/Sharkode"
-stars: 394
-forks: 63
+stars: 429
+forks: 71
 language: "Swift"
 topics: ["android", "codex", "cursor", "go", "ios", "macos", "remote-control", "remote-desktop"]
 license: "NOASSERTION"
 homepage: "https://sharkode.cn"
 defaultBranch: "main"
-snapshotDate: "2026-12-19"
-pushedAt: "2026-12-19T00:46:33Z"
+snapshotDate: "2026-12-20"
+pushedAt: "2026-12-19T15:34:17Z"
 ---
 
 > 本页保存的是公开项目资料快照，阅读过程不需要连接 GitHub。
@@ -193,6 +193,13 @@ The sharks on the cover come from the app’s ASCII scene. Here are the projects
 | Pion WebRTC · Pion ICE | Cross-platform real-time connections and route discovery. Notices · ICE license |
 | Sparkle | macOS updates. License |
 | Apache ECharts · Tom Select | Charts and filters for the admin console. Assets and licenses |
+
+## Community contributors
+
+| Contributor | Contribution |
+| --- | --- |
+| BlanCat (@BlanCatOra) | #2 · Embedded Tailscale for Android and connection tests. Available on the experimental branch only. |
+| 山川 (@shanchuan1) | #57 · Bilingual pull request template and issue chooser. |
 
 ## Contact and contributing
 
@@ -376,6 +383,13 @@ git grep -n -E 'example[.]invalid|gateway.*example.*invalid|192[.]0[.]2[.]45|REP
 | Pion WebRTC · Pion ICE | 支持跨平台实时连接与路径探测。依赖声明 · ICE 许可 |
 | Sparkle | macOS 应用更新。许可文件 |
 | Apache ECharts · Tom Select | 管理后台的趋势图和筛选控件。第三方资源与许可 |
+
+## 社区贡献者
+
+| 贡献者 | 贡献内容 |
+| --- | --- |
+| BlanCat (@BlanCatOra) | #2 · Android 内置 Tailscale 与连接测试，目前仅在实验分支提供。 |
+| 山川 (@shanchuan1) | #57 · 双语 PR 模板与 Issue 分类入口。 |
 
 ## 联系作者
 
