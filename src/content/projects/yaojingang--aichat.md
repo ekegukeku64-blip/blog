@@ -5,15 +5,15 @@ name: "AIChat"
 fullName: "yaojingang/AIChat"
 description: "AIChat — 开源企业级多站点 AI Agent 智能客服、营销留资与人机协同系统（浮窗挂件 + 独立对话页 + Hybrid RAG + FAQ 门户 + CLI 零停机热发布），可通过 www.liekan.com 在线体验"
 sourceUrl: "https://github.com/yaojingang/AIChat"
-stars: 71
-forks: 8
+stars: 220
+forks: 49
 language: "TypeScript"
 topics: ["ai-agent", "aichat", "customer-service", "faq-portal", "fastapi", "live-chat", "nestjs", "pgvector"]
 license: "MIT"
 homepage: "https://www.liekan.com"
 defaultBranch: "main"
-snapshotDate: "2026-12-21"
-pushedAt: "2026-12-21T02:29:29Z"
+snapshotDate: "2026-12-22"
+pushedAt: "2026-12-21T10:36:04Z"
 ---
 
 > 本页保存的是公开项目资料快照，阅读过程不需要连接 GitHub。
