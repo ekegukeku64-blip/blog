@@ -3,17 +3,17 @@ title: "garycaogan/gary-hometown-3d"
 owner: "garycaogan"
 name: "gary-hometown-3d"
 fullName: "garycaogan/gary-hometown-3d"
-description: "江南老家：一条 46 秒一镜到底的老屋小院，看着像手机随手拍，其实全是 Blender 渲的。场景代码、镜头、手机画质后期、声音和云渲染操作指引都在里面"
+description: "江南老家：46 秒一镜到底的老屋小院，全是 Blender 渲的；还有一套照着 AI 视频把里面的地方建成三维的做法。场景代码、镜头、调色、声音、导出 glTF 和云渲染指引都在里面"
 sourceUrl: "https://github.com/garycaogan/gary-hometown-3d"
-stars: 237
-forks: 31
+stars: 358
+forks: 45
 language: "Python"
 topics: ["blender", "claude", "cloud-rendering", "cycles", "procedural", "python"]
 license: "MIT"
 homepage: "https://x.com/GaryAIytb/status/2135698097284194445"
 defaultBranch: "main"
-snapshotDate: "2026-12-25"
-pushedAt: "2026-12-24T06:08:14Z"
+snapshotDate: "2026-12-26"
+pushedAt: "2026-12-25T08:50:43Z"
 ---
 
 > 本页保存的是公开项目资料快照，阅读过程不需要连接 GitHub。
@@ -26,7 +26,16 @@ pushedAt: "2026-12-24T06:08:14Z"
 
 *图片：片段预览*
 
-这里是整套工程：搭场景的代码、镜头路线、灯光、手机画质的后期、声音，还有把渲染拆到多台云显卡上的脚本和操作指引。
+这个仓库现在有两部分：
+
+| | 做的是什么 | 从哪看起 |
+| --- | --- | --- |
+| **江南老家** | 从零搭一个浙江乡下的老屋和院子，拍成一镜到底 | 就在这一页 |
+| **照着 AI 视频建三维** | 拿一段 AI 视频，反推相机，把里面的地方建成能换机位、能导进引擎的三维场景；外加一栋楼塌下来的模拟 | video-to-scene/ |
+
+*图片：左边是 AI 画面，右边是照着它建的三维场景*
+
+下面讲的都是江南老家。这里是整套工程：搭场景的代码、镜头路线、灯光、手机画质的后期、声音，还有把渲染拆到多台云显卡上的脚本和操作指引。
 
 同一套场景可以随便换机位，东西一件不少，位置不变。下面这几张是片子里没有的角度，右上角把白天改成了晚上开灯：
 
@@ -111,6 +120,8 @@ cloud/    云渲染：开通、起机器、分帧、看守、清理
 tools/    下素材、出预览图、拼联系表、做盲测包
 review/   52 张真照片量出来的数、量图脚本
 docs/     我们做的调整、云渲染指引
+
+video-to-scene/    照着 AI 视频建三维：反推相机、网吧场景、道具、导出 glTF；boom/ 是楼塌的模拟
 ```
 
 代码是 AI 赶工写的，一行写得很长，注释是中文，能跑，不算好看。

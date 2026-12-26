@@ -5,15 +5,15 @@ name: "alma"
 fullName: "yetone/alma"
 description: "AI agent harness and the GUI client for herdr on macOS, Windows, Linux, iPhone and Android"
 sourceUrl: "https://github.com/yetone/alma"
-stars: 2307
-forks: 392
+stars: 5284
+forks: 851
 language: "Go"
 topics: []
 license: "MIT"
 homepage: "https://alma.now"
 defaultBranch: "main"
-snapshotDate: "2026-12-25"
-pushedAt: "2026-12-25T05:26:20Z"
+snapshotDate: "2026-12-26"
+pushedAt: "2026-12-26T05:18:06Z"
 ---
 
 > 本页保存的是公开项目资料快照，阅读过程不需要连接 GitHub。
@@ -26,7 +26,9 @@ and pi agent as a chat, tells you which one needs you, and lets you answer from
 your desk or your phone. It also has its own agent with every major model
 provider, skills, MCP, a built-in browser and local memory.
 
-Downloads and docs: [alma.now](https://alma.now)
+**Download**: installers for macOS, Windows and Linux, the Android APK and the
+iPhone beta (TestFlight) are at [alma.now](https://alma.now/#download). You
+don't need to build anything. The docs are there too.
 
 ## Repository layout
 
