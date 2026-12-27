@@ -3,16 +3,16 @@ title: "erkamyaman/blood-native"
 owner: "erkamyaman"
 name: "blood-native"
 fullName: "erkamyaman/blood-native"
-description: "Write iOS and Android apps in Blood. Real native views, run with Expo."
+description: "Build native iOS and Android apps in Blood with Expo. Up to 13× faster than React Native."
 sourceUrl: "https://github.com/erkamyaman/blood-native"
-stars: 177
-forks: 18
+stars: 372
+forks: 43
 language: "TypeScript"
 topics: ["android", "app-framework", "blood", "blood-lang", "cli", "cross-platform", "elm-architecture", "expo"]
 license: "MIT"
 defaultBranch: "main"
-snapshotDate: "2026-12-25"
-pushedAt: "2026-12-24T22:24:29Z"
+snapshotDate: "2026-12-27"
+pushedAt: "2026-12-26T23:42:44Z"
 ---
 
 > 本页保存的是公开项目资料快照，阅读过程不需要连接 GitHub。
@@ -24,7 +24,11 @@ Write iOS and Android apps in Blood. Real native views, run with Expo.
 
 Blood Native draws your program straight onto React Native's Fabric renderer, so your screen is made of real iOS and Android views and React is never in the render path. You create, run, hot reload and build the app with Expo.
 
-> The language is theirs, this library is not. Blood Native is an independent project and is not affiliated with Anomaly.
+Coralogix’s ng-native showed how Angular could render native views through React Native’s Fabric renderer. That example inspired Blood Native’s approach to rendering.
+
+> Blood Native is an independent project and is not affiliated with Anomaly, Expo, Coralogix or Meta.
+
+**Watch Blood Native on a real iPhone 🩸** (1 min 55 sec). I ran Tour in Expo Go, tried the native controls, dragged the liquid around and opened the camera to show the repo.
 
 
 Springs
@@ -48,7 +52,7 @@ Start · An app · Hot reload · What you get · Where it runs · Speed · How i
 
 ## Start
 
-You need [Node](https://nodejs.org) 22.13 or newer, [Blood](https://blood-lang.org) 0.0.22, and a clang that can write WebAssembly (`brew install llvm lld`, or the NDK from Android Studio).
+You need [Node](https://nodejs.org) 22.13 or newer, [Blood](https://blood-lang.org) 0.0.23, and a clang that can write WebAssembly (`brew install llvm lld`, or the NDK from Android Studio).
 
 ```sh
 npx blood-native doctor
@@ -57,11 +61,20 @@ cd my-app
 npx expo start
 ```
 
-If you have another version of Blood, it downloads 0.0.22 the first time you build an app. The guide says how to choose another one.
+If you have another version of Blood, it downloads 0.0.23 the first time you build an app. The guide says how to choose another one.
 
 `doctor` checks your tools and says what is missing. `new` writes the app and installs its packages. Then scan the QR code with Expo Go, or press `i` or `a` for a simulator. The app is `src/main.blood`.
 
 To build your own copy of the app instead of using Expo Go, you also need Xcode or Android Studio: `npx expo run:ios` or `npx expo run:android`.
+
+### On Windows
+
+It works in PowerShell on 64-bit Windows 11, for the browser and for Android. iOS builds need a Mac. You need:
+
+- Blood 0.0.23, from its installer for Windows. There, Blood doesn't download another version by itself.
+- The NDK from Android Studio. Its clang compiles the app for the browser and for Android.
+- For `npx blood-native test`: LLVM, and the Visual Studio Build Tools with the C++ desktop workload and a Windows SDK. The clang of LLVM-MinGW can't link the tests. If you have both, put `C:\Program Files\LLVM\bin` first in `PATH`.
+- For `npx expo run:android`: a JDK. The build can fail because Windows limits a path to 260 characters. [Expo's guide](https://docs.expo.dev/troubleshooting/windows-long-paths/) says how to fix it.
 
 Guide · For coding agents · Architecture
 
@@ -113,6 +126,17 @@ test "a tap counts" {
 }
 ```
 
+## Debug a screen
+
+Record interactions automatically with one call in your draw function. Try the tap meter to copy and replay a trace.
+
+Run the replay playground to reproduce a stale reply, step back through the interaction and turn seven taps into a five-step failing Blood test. You can also inspect a saved trace from an MCP client.
+
+- Inspect renders and recover state after an edit
+- Preview Blood upgrades on your app
+- Add battery support and generate typed Expo bindings
+- Tune variable-height feeds and interrupt springs
+
 ## Hot reload
 
 
@@ -123,12 +147,15 @@ Save a `.blood` file and the phone follows, with its state kept. In Expo Go on a
 
 ## What you get
 
-- **Native views.** Text, images, scroll views, long lists, fields, switches, pull to refresh and spinners. A step sends only what changed.
+- **Native views.** Text, images, scroll views, long lists with rows of any height, fields, switches, pull to refresh and spinners. A step sends only what changed.
 - **Native screens.** Stacks, headers, modals and sheets with the system's own back gesture. A screen is open because you draw it.
+- **Native tabs.** The phone's own tab bar, with icons and badges. A tab is open because your state says so.
 - **Layout and style as values.** Flexbox, gradients, shadows and dark mode. A misspelled style is a compile error.
 - **Requests and timers that clean up.** They live as long as you draw them. A row that scrolls away stops its request.
-- **Expo modules by name.** `v.call("power", "ExpoBattery", "getBatteryLevelAsync", "[]")`, without glue code.
-- **Motion in Blood.** Springs run in your compiled code, frame by frame, and follow "Reduce motion".
+- **Expo modules by name.** `v.call("power", "ExpoBattery", "getBatteryLevelAsync", "[]")`, without glue code. `v.call` asks once, `v.listen` hears every event.
+- **Maps, video and web pages.** `v.native` draws the native view of another library by its name, with its props and events.
+- **Links and leaving.** Your app gets the link that opened it, and hears when it goes away and comes back.
+- **Motion in Blood.** Springs run in your compiled code, frame by frame, and follow "Reduce motion". A dragged view stays under the finger and leaves with its speed.
 - **Tests without a phone.** Tap, type, answer a request, let time pass, and read the screen.
 - **A browser preview.** `npm run web` opens the same app in a browser.
 
@@ -136,7 +163,7 @@ Save a `.blood` file and the phone follows, with its state kept. In Expo Go on a
 | --- | --- |
 | Do I need to know React Native? | No. Its layout documentation helps, because the style names are nearly the same. |
 | Can I use React components? | No. React never runs. Expo's native modules work. |
-| Which apps should I read first? | `counter` is 34 lines and `news` is 160. `tour` shows one feature per page in 312, and `pint` is a whole app in 501. |
+| Which apps should I read first? | `counter` is 34 lines and `news` is 160. `tour` shows one feature per page in 626, and `pint` is a whole app in 501. |
 | Can my coding agent write this? | Every new app has an `AGENTS.md` that explains Blood and this library. |
 | Do I need a Mac? | For iOS builds, yes. |
 
@@ -146,9 +173,11 @@ What was tried so far, on one Mac:
 
 | | iOS | Android |
 | --- | --- | --- |
-| Expo Go | Simulator, iOS 27.2: a new app, Tour, Pint, hot reload | Emulator, Android 16: a new app, Pint, hot reload |
-| Release build | Simulator, iOS 27.2: Pint and News as machine code | Emulator, Android 16: Tour, Pint, News and Counter as machine code |
+| Expo Go | Simulator, iOS 27.2: a new app, Tour, Pint, hot reload | Emulator, Android 16: a new app, Tour, Pint, hot reload |
+| Release build | Simulator, iOS 27.2: Tour, Pint and News as machine code | Emulator, Android 16: Tour, Pint, News and Counter as machine code |
 | A real phone | Not tried yet | Not tried yet |
+
+On Windows 11, a new app was tried in Expo Go on an emulator with Android 17, with hot reload.
 
 In the Android release build of Pint, the compiled app with its logic, view tree, diff and springs is a library of 384 KB. The rest of the 30 MB is React Native, Expo and the JavaScript copy.
 
@@ -184,7 +213,7 @@ While you develop, your code runs as JavaScript, and an update takes two to thre
   
 
 
-React Native's renderer isn't tied to React. Blood compares two versions of your screen and sends a short list of operations, and a small host passes them to the renderer. The idea comes from ng-native, which does this for Angular.
+Blood compares two versions of your screen and sends a short list of operations. A small host passes them to Fabric.
 
 Expo Go can't load your machine code, and its JavaScript engine has no WebAssembly. So in development your code becomes JavaScript. A release build uses the machine code. The whole story
 
@@ -209,9 +238,8 @@ In this repository, `npm test` runs all tests and `npm run check` checks the typ
 
 - **It is an early alpha,** made on 24 December 2026. Names can change. Blood itself is pre-alpha and says so.
 - **It was tried on a simulator and an emulator,** not on a real phone yet.
-- **Android needs a 64-bit ARM phone** with Android 9 or later. iOS needs 17 or later.
-- **Rows of a long list share one height.**
-- **There are no tabs, drag gestures or video yet,** and no way to use another library's native view.
+- **Compiled code on Android needs a 64-bit ARM phone.** Others run the slower JavaScript copy. Android 9 and iOS 17 are the oldest versions.
+- **A drag doesn't work inside something that scrolls.** The scroll view takes the finger after a few points.
 - **Updates over the air** were tried by swapping the bundle by hand, not with EAS Update.
 
 ## Security and privacy
@@ -278,6 +306,8 @@ Sponsoring as a company, or anything else? hello@rustanything.ai
 ## License
 
 MIT
+
+Thanks to samar-58 for Venule, which inspired the `add` command, and tuancookiez-hub for Bone Native, which showed how to keep native features optional.
 
 Blood Native is an independent project. It is not affiliated with, made or endorsed by Anomaly, who make Blood, or by Expo, Meta or the authors of ng-native.
 

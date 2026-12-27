@@ -5,15 +5,15 @@ name: "alma"
 fullName: "yetone/alma"
 description: "AI agent harness and the GUI client for herdr on macOS, Windows, Linux, iPhone and Android"
 sourceUrl: "https://github.com/yetone/alma"
-stars: 5284
-forks: 851
+stars: 6267
+forks: 1000
 language: "Go"
 topics: []
 license: "MIT"
 homepage: "https://alma.now"
 defaultBranch: "main"
-snapshotDate: "2026-12-26"
-pushedAt: "2026-12-26T05:18:06Z"
+snapshotDate: "2026-12-27"
+pushedAt: "2026-12-27T05:06:39Z"
 ---
 
 > 本页保存的是公开项目资料快照，阅读过程不需要连接 GitHub。

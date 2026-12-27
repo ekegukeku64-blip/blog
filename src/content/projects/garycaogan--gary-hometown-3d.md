@@ -5,14 +5,14 @@ name: "gary-hometown-3d"
 fullName: "garycaogan/gary-hometown-3d"
 description: "江南老家：46 秒一镜到底的老屋小院，全是 Blender 渲的；还有一套照着 AI 视频把里面的地方建成三维的做法。场景代码、镜头、调色、声音、导出 glTF 和云渲染指引都在里面"
 sourceUrl: "https://github.com/garycaogan/gary-hometown-3d"
-stars: 358
-forks: 45
+stars: 386
+forks: 49
 language: "Python"
 topics: ["blender", "claude", "cloud-rendering", "cycles", "procedural", "python"]
 license: "MIT"
 homepage: "https://x.com/GaryAIytb/status/2135698097284194445"
 defaultBranch: "main"
-snapshotDate: "2026-12-26"
+snapshotDate: "2026-12-27"
 pushedAt: "2026-12-25T08:50:43Z"
 ---
 

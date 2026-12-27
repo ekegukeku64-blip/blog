@@ -5,14 +5,14 @@ name: "ajian-motion"
 fullName: "Ajian-Motion/ajian-motion"
 description: "Procedural human animation with editable gestures, pose reconstruction, an offline viewer and a Codex Skill."
 sourceUrl: "https://github.com/Ajian-Motion/ajian-motion"
-stars: 172
-forks: 29
+stars: 342
+forks: 51
 language: "HTML"
 topics: ["bvh", "character-animation", "codex-skill", "inverse-kinematics", "motion-synthesis", "procedural-animation", "python", "webgl"]
 license: "MIT"
 defaultBranch: "main"
-snapshotDate: "2026-12-25"
-pushedAt: "2026-12-25T02:32:46Z"
+snapshotDate: "2026-12-27"
+pushedAt: "2026-12-26T01:15:13Z"
 ---
 
 > 本页保存的是公开项目资料快照，阅读过程不需要连接 GitHub。
@@ -77,9 +77,10 @@ Use Python 3.10 or 3.11 with NumPy and SciPy. For pose reconstruction, also inst
 python motion.py --list
 python motion.py --example run --seconds 4 --speed 3.42 --out local/run.json
 python motion.py --example 06-wave --out local/wave.bvh
+python motion.py --check local/run.json
 ```
 
-Choose **Open motion** and select `local/run.json`. Import the BVH into a compatible animation editor. Use a new output name on each run.
+Choose **Open motion** and select `local/run.json`. Import the BVH into a compatible animation editor. Use a new output name on each run. `--check` measures a finished clip against the floor and gravity and names the times to watch. See Check a motion.
 
 ## What 6.3 does
 
