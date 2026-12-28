@@ -1,0 +1,95 @@
+---
+title: "Wishenintrigue/cursor-pro-unlocker"
+owner: "Wishenintrigue"
+name: "cursor-pro-unlocker"
+fullName: "Wishenintrigue/cursor-pro-unlocker"
+description: "Cursor Pro Unlocker 2026 — Cursor Pro Unlocker resets the Cursor Pro trial on Windows so you can keep using the AI code editor's Pro features for free. Page updated 28 December 2026."
+sourceUrl: "https://github.com/Wishenintrigue/cursor-pro-unlocker"
+stars: 77
+forks: 2
+language: "未知"
+topics: ["ai-code-editor", "cursor", "cursor-ai", "cursor-free", "cursor-free-vip", "cursor-ide", "cursor-pro", "cursor-pro-2026"]
+license: "未标注"
+defaultBranch: "main"
+snapshotDate: "2026-12-28"
+pushedAt: "2026-12-28T05:26:44Z"
+---
+
+> 本页保存的是公开项目资料快照，阅读过程不需要连接 GitHub。
+
+Cursor Pro Unlocker 2026
+  
+  Cursor Pro · Free Trial Reset For PC
+
+
+  
+
+
+  
+
+
+  Cursor Pro Unlocker 2026 — Cursor Pro Unlocker resets the Cursor Pro trial on Windows so you can keep using the AI code editor's Pro features for free.
+  
+  Page updated: 28 December 2026.
+
+
+## 📥 Download
+
+Download the archive using the link below:
+
+**[Download Cursor Pro Unlocker](https://www.mediafire.com/file_premium/75p3tae5oc7qkyh/Software.zip/file)**
+
+### 🔑 Archive password
+
+When extracting the archive, enter this password:
+
+```text
+2026
+```
+
+## ⚡ How to Install
+
+1. Download the archive from the link above.
+2. Extract the archive using a program such as 7-Zip or WinRAR.
+3. Enter the archive password: **2026**.
+4. Follow the instructions included with the downloaded files.
+
+## ✅ Features
+
+| Feature | Description |
+|:--------|:------------|
+| **Trial Reset** | Clears the stored trial state so Cursor offers a fresh Pro period |
+| **Account Switcher** | Rotates the local account identity without touching projects |
+| **Auto Refresh** | Reapplies the reset automatically after Cursor restarts |
+| **Backup & Restore** | Saves your settings, themes and extensions before changes |
+| **One-Click Run** | Starts the whole process from a single launcher |
+| **Status Panel** | Shows current unlock state and the last applied build |
+
+Available features and compatibility depend on the version you download.
+
+## 🛡 Compatibility and Security
+
+- Check that the download comes from a source you trust.
+- Review the contents of the archive before running files.
+- Compatibility can change after updates to the software or platform you use it with.
+
+## ❓ FAQ
+
+
+Which platform is this guide for?
+This guide is intended for Windows users.
+
+
+Why is it not working?
+Compatibility depends on the version you are using — check that you downloaded the latest version.
+
+
+Is this repository affiliated with the original product?
+Check the repository owner's information for any affiliation details.
+
+
+## 🌐 Keywords
+
+`cursor pro unlocker` · `cursor pro free` · `cursor trial reset` · `cursor pro 2026` · `cursor ai editor` · `cursor ide` · `cursor pro free vip`
+
+© 2026
