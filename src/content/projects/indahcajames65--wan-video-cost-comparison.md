@@ -1,0 +1,60 @@
+---
+title: "indahcajames65/wan-video-cost-comparison"
+owner: "indahcajames65"
+name: "wan-video-cost-comparison"
+fullName: "indahcajames65/wan-video-cost-comparison"
+description: "Explore AI video tools and reviews at https://aicompanionexplorer.com . Compare Wan 2.2 text-to-video and image-to-video runs by cost per usable second. "
+sourceUrl: "https://github.com/indahcajames65/wan-video-cost-comparison"
+stars: 863
+forks: 3
+language: "HTML"
+topics: ["image-to-video", "text-to-video-generation", "video-generation", "wan-nsfw", "wan2-2"]
+license: "未标注"
+homepage: "https://aicompanionexplorer.com"
+defaultBranch: "main"
+snapshotDate: "2027-01-01"
+pushedAt: "2026-12-31T20:45:16Z"
+---
+
+> 本页保存的是公开项目资料快照，阅读过程不需要连接 GitHub。
+
+# Wan 2.2 Video Cost Calculator | Text to Video vs Image to Video
+
+Compare two generation runs by **cost per usable second**, accepted clips and total spend. This offline worksheet is for people evaluating Wan workflows, including age-restricted creative projects. The sample scene is safe for work. No model weights, media uploads or API key are needed.
+
+[*图片：Wan video cost comparison from AI Companion Explorer*](https://aicompanionexplorer.com/)
+
+## Run it locally
+
+1. Download index.html using GitHub’s **Download raw file** button and open the saved file in your browser.
+2. Select your models and replace the example values with your actual billing and review totals.
+3. Export the CSV before closing the page. Your entries are held in memory only.
+
+The calculator compares recorded results. It does not generate video, grade images or contact a model provider. Model names follow the official Wan2.2 project.
+
+## A fair comparison
+
+Use the same scene, target resolution, duration, number of attempts and acceptance criteria. Record seeds, inference steps, GPU and any changes to the workflow. For an image-to-video run, count the cost of obtaining the starting image once. For text-to-video, include any paid retries. Avoid counting GPU time twice if it is included in a flat charge.
+
+**Sample scene:** A fictional 35-year-old photographer in a navy coat turns toward a café window. The camera stays fixed. A silver watch remains visible on the left wrist.
+
+Accept a take only if the action is complete, the coat and watch remain consistent and the background stays stable. Count the duration after trimming. If two five-second clips each lose one second, enter eight usable seconds.
+
+For adult-only workflows, use fictional adults and authorized source material. Keep private prompts and personal images out of public benchmark files. Compare only outputs that comply with the applicable service rules.
+
+## Worked example
+
+| Example | Attempts | Accepted | Total cost | Usable seconds | USD per second |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| A | 6 | 3 | $4 | 15 | $0.267 |
+| B | 6 | 4 | $5 | 20 | $0.250 |
+
+Run A costs less overall. Run B delivers more usable footage per dollar. These figures are illustrative, not measured performance or vendor pricing. With no accepted clips, the tool leaves unit costs blank.
+
+**Calculation:** Multiply billed minutes by the hourly rate and divide by 60. Add other charges, then divide the total by the number of usable seconds. For fixed-price plans, allocate only the share of the plan that belongs to the run.
+
+## Related guides
+
+[AI Companion Explorer](https://aicompanionexplorer.com/) · [Video tool directory](https://aicompanionexplorer.com/category/video-generator/) · [Review methodology](https://aicompanionexplorer.com/methodology/)
+
+The linked directory is for adults and contains affiliate links. We may earn a commission on qualifying purchases.
