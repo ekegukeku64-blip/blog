@@ -5,14 +5,14 @@ name: "bloodstat"
 fullName: "ogentoai/bloodstat"
 description: "The PostHog alternative that is one program and a 2 MB download. Keep your PostHog SDK, change 2 lines. Written in Blood."
 sourceUrl: "https://github.com/ogentoai/bloodstat"
-stars: 247
-forks: 14
+stars: 454
+forks: 27
 language: "JavaScript"
 topics: ["analytics", "blood-lang", "error-tracking", "feature-flags", "posthog", "product-analytics", "self-hosted", "session-replay"]
 license: "MIT"
 homepage: "https://ogentoai.github.io/bloodstat/"
 defaultBranch: "main"
-snapshotDate: "2027-01-01"
+snapshotDate: "2027-01-02"
 pushedAt: "2026-12-31T22:15:14Z"
 ---
 

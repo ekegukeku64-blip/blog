@@ -5,14 +5,14 @@ name: "wan-video-cost-comparison"
 fullName: "indahcajames65/wan-video-cost-comparison"
 description: "Explore AI video tools and reviews at https://aicompanionexplorer.com . Compare Wan 2.2 text-to-video and image-to-video runs by cost per usable second. "
 sourceUrl: "https://github.com/indahcajames65/wan-video-cost-comparison"
-stars: 863
+stars: 857
 forks: 3
 language: "HTML"
-topics: ["image-to-video", "text-to-video-generation", "video-generation", "wan-nsfw", "wan2-2"]
+topics: ["ai-futanari-generator", "image-to-video", "text-to-video-generation", "video-generation", "wan-nsfw", "wan2-2"]
 license: "未标注"
 homepage: "https://aicompanionexplorer.com"
 defaultBranch: "main"
-snapshotDate: "2027-01-01"
+snapshotDate: "2027-01-02"
 pushedAt: "2026-12-31T20:45:16Z"
 ---
 

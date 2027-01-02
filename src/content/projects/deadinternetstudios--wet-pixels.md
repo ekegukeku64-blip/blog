@@ -5,14 +5,14 @@ name: "wet-pixels"
 fullName: "DeadInternetStudios/wet-pixels"
 description: "Pixel art, solved. With dynamic lighting. An AI agent skill and Python toolkit for any game engine, with real-time 3D lighting and weather in Godot."
 sourceUrl: "https://github.com/DeadInternetStudios/wet-pixels"
-stars: 2594
-forks: 202
+stars: 5464
+forks: 278
 language: "Python"
 topics: ["2d-graphics", "agent-skills", "ai-agents", "aseprite", "claude-code", "codex", "dynamic-lighting", "game-art"]
 license: "MIT"
 defaultBranch: "main"
-snapshotDate: "2026-12-31"
-pushedAt: "2026-12-30T17:56:17Z"
+snapshotDate: "2027-01-02"
+pushedAt: "2027-01-01T20:13:41Z"
 ---
 
 > 本页保存的是公开项目资料快照，阅读过程不需要连接 GitHub。
@@ -22,12 +22,26 @@ pushedAt: "2026-12-30T17:56:17Z"
   
 
 
-  Install · 0.2.0&nbsp;alpha.1 · Light · Docs · MIT
+  Install · 0.3.0&nbsp;alpha.1 · Sprite Fusion · Light · Screenshots · Docs · MIT
 
 
   Real 2D pixel art on your canvas. The same pixels act as smart objects in your game engine.
   Make any kind of pixel art game in Godot or any other engine with the Wet Pixels AI skill.
   In Godot, control real-time 3D lighting, weather and time of day across the entire scene.
+
+
+  Gunfire, flashes and blood · Still image
+  
+    
+      
+      
+    
+    
+    ▶ Last Train · 30 seconds · 1080p60&nbsp;with&nbsp;sound
+  
+
+
+Watch the train windows in the puddles. Boots break up the reflection, dry pavement takes it away, then the same boots leave tracks in snow. Shot guide
 
 
   To install, just point your agent to this page.
@@ -42,18 +56,6 @@ pushedAt: "2026-12-30T17:56:17Z"
   Flickering outlines &nbsp;·&nbsp; Broken parallax
   Static shadows &nbsp;·&nbsp; Rain through roofs
 
-
-  
-    
-      
-      
-    
-    
-    ▶ Moon Gate · 32 seconds · Full video
-  
-
-
-At the parry, the fight freezes and the camera turns to show the stage in profile. Watch the red light cross the fox’s mask. The highlights and shadows move while the drawing stays still.
 
 **Every scene makes the next one easier.** When I solve a problem in one scene, I turn the fix into a tool you can use in the next. The same hand socket that keeps a lantern in place can hold a sword or a fishing rod through an entire walk cycle.
 
@@ -139,15 +141,15 @@ Use the member name from your inventory. With a matching Aseprite file or export
   
 
 
-## What the camera sees
+## One lamp, four views
+
+At 9.8 seconds in **Last Train**, the fight is frozen. A blue lamp moves over the samurai. Its reflection follows it across the platform while the shadows slide the other way.
 
 
   
 
 
-The fox stands on a flat cutout. The paving runs back to the railing. The sky sits behind both. Turn the scene sideways and you can see which drawings stand upright, which lie flat and where the shadows fall.
-
-I moved the camera for this film. In a game, the stage keeps the camera fixed to the pixel grid. Moon Gate is a studio demo. To run a scene and edit its source, try the first room.
+Look for the blue edge of the coat in the upper right. That view amplifies bounced light five times. Explore the four views or move a lamp in the first room.
 
 ## Fix a pixel once
 
@@ -165,6 +167,35 @@ Trace a pixel · Edit a pose · Check what moves
     
   
 
+
+## Thank you, Sprite Fusion
+
+The effects in *Tidekeeper* are based on the [Pixel Art VFX library](https://www.spritefusion.com/pixel-art-vfx) from our friends at [Sprite Fusion](https://www.spritefusion.com/). We adapted all 25 effects into 43 styles for Wet Pixels and used every one in this film.
+
+
+  
+    
+      
+      
+    
+    
+    ▶ Tidekeeper · 60 seconds · 1080p&nbsp;with&nbsp;sound
+  
+  Shot guide
+  · All 43 styles
+  · Sound guide
+
+
+Watch the water when the lightning hits the shield. The same flash that lights the bridge sends a violet reflection rippling across the lake.
+
+### Try the shield
+
+```sh
+pixel vfx list
+pixel vfx shield --on build/ghost --scale 0.6 --padding 48 -o build/protected.apng
+```
+
+Combine effects on a drawing or run the wharf example to try the whole catalog in Godot.
 
 ## Light at three sizes
 
@@ -205,7 +236,11 @@ Press **D** for noon or **N** for midnight. Watch the light change on the ghost,
 
 See the alpha notes for renderer limits and experimental features.
 
-## Studio stills
+## Screenshots
+
+
+  
+  Moon Gate · The parry
 
 
   
@@ -220,6 +255,8 @@ See the alpha notes for renderer limits and experimental features.
 | --- | --- |
 | Install Wet Pixels | Set up the skill in one project or run the program on its own. |
 | Commands and examples | Import a pack, inspect timing and export sprites for any engine. |
+| Re-ink at double resolution | Double the resolution of a sheet or drawing and keep its timing and sockets. |
+| Pixel effects | Put a shield around a sprite, time a flash to a hand socket or try all 25 effects at the wharf. |
 | Your first room | Give a moving hand a lamp and make a planted foot leave a print. |
 | Corrections | Trace a pixel, preview the poses a change would affect and undo it. |
 | Light · Weather · Depth | Try the experimental controls and see where they still need work. |
